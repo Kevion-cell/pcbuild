@@ -77,15 +77,15 @@ Commit: `5e81e8d checkpoint 2: seed verified parts subset and demo builds`
 - Added `.github/workflows/deploy.yml`. On a push to `master` (or manual dispatch) it installs dependencies, runs the tests, builds the static export, uploads the `out/` artifact and deploys it with the official GitHub Pages actions.
 - Added `public/.nojekyll` (exported to `out/.nojekyll`) so GitHub Pages serves the `_next` directory.
 - Production build verified again: static export succeeds and `.nojekyll` is present in `out/`.
-- Not yet published: this machine has no GitHub remote for the repo and no `gh` CLI. The first push and the Pages settings have to be done by the user.
+- Published. Repository: `https://github.com/Kevion-cell/pcbuild`. Live site: `https://kevion-cell.github.io/pcbuild/`.
+- Enabled Pages with `build_type: workflow` through the GitHub API, pushed `master`, and confirmed the live page and a `_next` JS asset both return HTTP 200.
+- One-time fix: the `github-pages` environment allowed only the `main` branch, so a `master` deployment branch policy was added.
 
-Publishing steps:
+Deployment notes:
 
-1. Create a public GitHub repository named `pcbuild`.
-2. `git remote add origin https://github.com/<user>/pcbuild.git`
-3. `git push -u origin master`
-4. In the repository: Settings > Pages > Build and deployment > Source: GitHub Actions.
-5. The site appears at `https://<user>.github.io/pcbuild/`.
+- Local `gh` is at `C:\Program Files\GitHub CLI\gh.exe` (not on PATH in the opencode shell).
+- Every push to `master` runs the workflow and redeploys the site.
+- Local preview: `cmd /c "npm run dev"` in `C:\OpenCode\pcbuild`, then http://localhost:3000.
 
 ## Seeded parts
 
@@ -153,10 +153,8 @@ These parts have `verified: false` and null compatibility fields. They exist to 
 - The UI is minimal by design. No visual polish yet.
 - No prices are shown. All price fields are null.
 - Unverified parts have no compatibility data by design.
-- The Pages pipeline is ready, but the site is not published yet: there is no GitHub remote on this machine and no `gh` CLI. See the publishing steps above.
-- Static export has been tested locally under `/pcbuild`; production hosting is pending.
+- The site is live at `https://kevion-cell.github.io/pcbuild/`; pushes to `master` redeploy automatically.
 
 Planned next checkpoints:
 
-1. Publish to GitHub Pages with the steps above.
-2. Milestone 2: AI recommender, only when requested.
+1. Milestone 2: AI recommender and parts sourcing, only when requested.
