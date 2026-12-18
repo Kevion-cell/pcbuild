@@ -542,6 +542,87 @@ if (aio) {
   console.warn("raw cooler data not found; skipping the unverified AIO");
 }
 
+// Fill every category to 10 parts from the raw dataset, names only.
+// The raw data never supplies a compatibility field: every compat value for
+// these parts stays null until it is hand-checked against a manufacturer page.
+const TARGET_PER_CATEGORY = 10;
+
+const NULL_COMPAT = {
+  cpu: { socket: null, tdpW: null, maxPowerDrawW: null, integratedGraphics: null },
+  motherboard: { socket: null, chipset: null, ramType: null, ramSlots: null, maxRamGB: null, formFactor: null, biosWarning: null },
+  ram: { type: null, speedMt: null, modules: null, capacityPerModuleGB: null },
+  gpu: { lengthMm: null, tdpW: null, powerDrawW: null, powerConnectors: null },
+  psu: { wattageW: null, efficiency: null, modular: null, formFactor: null, availableConnectors: null },
+  case: { formFactorSupport: null, maxGpuLengthMm: null, maxCoolerHeightMm: null, psuSupport: null, radiatorSupportMm: null },
+  cooler: { supportedSockets: null, heightMm: null, radiatorSizeMm: null, tdpRatingW: null },
+};
+
+const NAME_FILTERS = {
+  cpu: (n) => /Ryzen [579] \d{4}/i.test(n) || /Core i[3579]-1[234]\d{3}/i.test(n),
+  motherboard: (n) => /\b(A520|A620|B550|B650|B760|H610|H770|X570|X670|Z690|Z790)\b/i.test(n),
+  // Kingston is skipped because the verified Kingston kits already exist.
+  ram: (n) => /DDR[45]/i.test(n) && !/Kingston|Fury/i.test(n),
+  gpu: (n) => /(RTX (30|40)\d{2}|RX (6|7)\d{3})/i.test(n),
+  psu: (n) => !/Corsair RM(750|850|1000)e/i.test(n),
+  case: (n) => !/(Fractal Design Pop|NZXT H[57] Flow)/i.test(n),
+  cooler: () => true,
+};
+
+const BRANDS = [
+  "be quiet!", "Fractal Design", "Cooler Master", "ARCTIC", "Arctic", "Thermalright",
+  "DeepCool", "Corsair", "NZXT", "MSI", "Gigabyte", "ASUS", "AMD", "Intel", "Kingston",
+  "Seasonic", "Lian Li", "Phanteks", "Noctua",
+];
+
+function slugify(name) {
+  return name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 64);
+}
+
+function brandOf(name) {
+  const lower = name.toLowerCase();
+  return BRANDS.find((b) => lower.startsWith(b.toLowerCase())) ?? name.split(" ")[0];
+}
+
+const usedIds = new Set([...verified, ...unverified].map((p) => p.id));
+
+for (const category of Object.keys(RAW_FILES)) {
+  const current = [...verified, ...unverified].filter((p) => p.category === category);
+  let need = TARGET_PER_CATEGORY - current.length;
+  if (need <= 0) continue;
+  const raw = readRaw(category);
+  if (!raw) {
+    console.warn(`raw ${category} data not found; cannot fill to ${TARGET_PER_CATEGORY}`);
+    continue;
+  }
+  const seen = new Set(current.map((p) => p.name.toLowerCase()));
+  for (const record of raw) {
+    if (need <= 0) break;
+    const name = (record.name || "").trim();
+    if (!name || seen.has(name.toLowerCase())) continue;
+    if (!NAME_FILTERS[category](name)) continue;
+    seen.add(name.toLowerCase());
+    let id = `${category}-${slugify(name)}`;
+    let suffix = 2;
+    while (usedIds.has(id)) id = `${category}-${slugify(name)}-${suffix++}`;
+    usedIds.add(id);
+    unverified.push(
+      part({
+        id,
+        name,
+        brand: brandOf(name),
+        category,
+        source: "docyx/pc-part-dataset (name only); unverified",
+        verified: false,
+        verifiedSource: null,
+        verifiedAt: null,
+        compat: NULL_COMPAT[category],
+      }),
+    );
+    need--;
+  }
+  if (need > 0) console.warn(`${category}: only found ${TARGET_PER_CATEGORY - need} of ${TARGET_PER_CATEGORY}`);
+}
+
 const all = [...verified, ...unverified].sort((a, b) => a.id.localeCompare(b.id));
 
 const ids = all.map((p) => p.id);

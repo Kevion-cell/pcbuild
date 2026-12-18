@@ -4,6 +4,26 @@
     "currency": null,
     "priceUpdatedAt": null,
     "imageUrl": null,
+    "id": "cpu-amd-ryzen-5-5500",
+    "name": "AMD Ryzen 5 5500",
+    "brand": "AMD",
+    "category": "cpu",
+    "source": "docyx/pc-part-dataset (name only); unverified",
+    "verified": false,
+    "verifiedSource": null,
+    "verifiedAt": null,
+    "compat": {
+      "socket": null,
+      "tdpW": null,
+      "maxPowerDrawW": null,
+      "integratedGraphics": null
+    }
+  },
+  {
+    "price": null,
+    "currency": null,
+    "priceUpdatedAt": null,
+    "imageUrl": null,
     "id": "cpu-amd-ryzen-5-5600x",
     "name": "AMD Ryzen 5 5600X",
     "brand": "AMD",
@@ -48,6 +68,46 @@
     "currency": null,
     "priceUpdatedAt": null,
     "imageUrl": null,
+    "id": "cpu-amd-ryzen-5-7600x",
+    "name": "AMD Ryzen 5 7600X",
+    "brand": "AMD",
+    "category": "cpu",
+    "source": "docyx/pc-part-dataset (name only); unverified",
+    "verified": false,
+    "verifiedSource": null,
+    "verifiedAt": null,
+    "compat": {
+      "socket": null,
+      "tdpW": null,
+      "maxPowerDrawW": null,
+      "integratedGraphics": null
+    }
+  },
+  {
+    "price": null,
+    "currency": null,
+    "priceUpdatedAt": null,
+    "imageUrl": null,
+    "id": "cpu-amd-ryzen-5-9600x",
+    "name": "AMD Ryzen 5 9600X",
+    "brand": "AMD",
+    "category": "cpu",
+    "source": "docyx/pc-part-dataset (name only); unverified",
+    "verified": false,
+    "verifiedSource": null,
+    "verifiedAt": null,
+    "compat": {
+      "socket": null,
+      "tdpW": null,
+      "maxPowerDrawW": null,
+      "integratedGraphics": null
+    }
+  },
+  {
+    "price": null,
+    "currency": null,
+    "priceUpdatedAt": null,
+    "imageUrl": null,
     "id": "cpu-amd-ryzen-7-7700x",
     "name": "AMD Ryzen 7 7700X",
     "brand": "AMD",
@@ -85,6 +145,46 @@
       "tdpW": 120,
       "maxPowerDrawW": null,
       "integratedGraphics": true
+    }
+  },
+  {
+    "price": null,
+    "currency": null,
+    "priceUpdatedAt": null,
+    "imageUrl": null,
+    "id": "cpu-amd-ryzen-7-9800x3d",
+    "name": "AMD Ryzen 7 9800X3D",
+    "brand": "AMD",
+    "category": "cpu",
+    "source": "docyx/pc-part-dataset (name only); unverified",
+    "verified": false,
+    "verifiedSource": null,
+    "verifiedAt": null,
+    "compat": {
+      "socket": null,
+      "tdpW": null,
+      "maxPowerDrawW": null,
+      "integratedGraphics": null
+    }
+  },
+  {
+    "price": null,
+    "currency": null,
+    "priceUpdatedAt": null,
+    "imageUrl": null,
+    "id": "cpu-amd-ryzen-9-9950x3d",
+    "name": "AMD Ryzen 9 9950X3D",
+    "brand": "AMD",
+    "category": "cpu",
+    "source": "docyx/pc-part-dataset (name only); unverified",
+    "verified": false,
+    "verifiedSource": null,
+    "verifiedAt": null,
+    "compat": {
+      "socket": null,
+      "tdpW": null,
+      "maxPowerDrawW": null,
+      "integratedGraphics": null
     }
   },
   {

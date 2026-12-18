@@ -4,6 +4,46 @@
     "currency": null,
     "priceUpdatedAt": null,
     "imageUrl": null,
+    "id": "gpu-amd-radeon-rx-6950-xt",
+    "name": "AMD Radeon RX 6950 XT",
+    "brand": "AMD",
+    "category": "gpu",
+    "source": "docyx/pc-part-dataset (name only); unverified",
+    "verified": false,
+    "verifiedSource": null,
+    "verifiedAt": null,
+    "compat": {
+      "lengthMm": null,
+      "tdpW": null,
+      "powerDrawW": null,
+      "powerConnectors": null
+    }
+  },
+  {
+    "price": null,
+    "currency": null,
+    "priceUpdatedAt": null,
+    "imageUrl": null,
+    "id": "gpu-asus-dual-geforce-rtx-3060-v2-oc-edition",
+    "name": "Asus Dual GeForce RTX 3060 V2 OC Edition",
+    "brand": "ASUS",
+    "category": "gpu",
+    "source": "docyx/pc-part-dataset (name only); unverified",
+    "verified": false,
+    "verifiedSource": null,
+    "verifiedAt": null,
+    "compat": {
+      "lengthMm": null,
+      "tdpW": null,
+      "powerDrawW": null,
+      "powerConnectors": null
+    }
+  },
+  {
+    "price": null,
+    "currency": null,
+    "priceUpdatedAt": null,
+    "imageUrl": null,
     "id": "gpu-gigabyte-rtx-4060-windforce-oc-8g",
     "name": "Gigabyte GeForce RTX 4060 WINDFORCE OC 8G",
     "brand": "Gigabyte",
@@ -42,6 +82,86 @@
       "lengthMm": 261,
       "tdpW": null,
       "powerDrawW": 200,
+      "powerConnectors": null
+    }
+  },
+  {
+    "price": null,
+    "currency": null,
+    "priceUpdatedAt": null,
+    "imageUrl": null,
+    "id": "gpu-msi-geforce-rtx-3060-ti-gaming-x",
+    "name": "MSI GeForce RTX 3060 Ti GAMING X",
+    "brand": "MSI",
+    "category": "gpu",
+    "source": "docyx/pc-part-dataset (name only); unverified",
+    "verified": false,
+    "verifiedSource": null,
+    "verifiedAt": null,
+    "compat": {
+      "lengthMm": null,
+      "tdpW": null,
+      "powerDrawW": null,
+      "powerConnectors": null
+    }
+  },
+  {
+    "price": null,
+    "currency": null,
+    "priceUpdatedAt": null,
+    "imageUrl": null,
+    "id": "gpu-msi-geforce-rtx-3060-ventus-2x-12g",
+    "name": "MSI GeForce RTX 3060 Ventus 2X 12G",
+    "brand": "MSI",
+    "category": "gpu",
+    "source": "docyx/pc-part-dataset (name only); unverified",
+    "verified": false,
+    "verifiedSource": null,
+    "verifiedAt": null,
+    "compat": {
+      "lengthMm": null,
+      "tdpW": null,
+      "powerDrawW": null,
+      "powerConnectors": null
+    }
+  },
+  {
+    "price": null,
+    "currency": null,
+    "priceUpdatedAt": null,
+    "imageUrl": null,
+    "id": "gpu-msi-geforce-rtx-3070-ventus-3x-oc",
+    "name": "MSI GeForce RTX 3070 VENTUS 3X OC",
+    "brand": "MSI",
+    "category": "gpu",
+    "source": "docyx/pc-part-dataset (name only); unverified",
+    "verified": false,
+    "verifiedSource": null,
+    "verifiedAt": null,
+    "compat": {
+      "lengthMm": null,
+      "tdpW": null,
+      "powerDrawW": null,
+      "powerConnectors": null
+    }
+  },
+  {
+    "price": null,
+    "currency": null,
+    "priceUpdatedAt": null,
+    "imageUrl": null,
+    "id": "gpu-msi-geforce-rtx-3080-ventus-3x-10g-oc",
+    "name": "MSI GeForce RTX 3080 VENTUS 3X 10G OC",
+    "brand": "MSI",
+    "category": "gpu",
+    "source": "docyx/pc-part-dataset (name only); unverified",
+    "verified": false,
+    "verifiedSource": null,
+    "verifiedAt": null,
+    "compat": {
+      "lengthMm": null,
+      "tdpW": null,
+      "powerDrawW": null,
       "powerConnectors": null
     }
   },

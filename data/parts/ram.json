@@ -4,6 +4,86 @@
     "currency": null,
     "priceUpdatedAt": null,
     "imageUrl": null,
+    "id": "ram-corsair-corsair-vengeance-led-16gb-2-x-8gb-288-pin-ddr4-sdram-dd",
+    "name": "Corsair CORSAIR Vengeance LED 16GB (2 x 8GB) 288-Pin DDR4 SDRAM DDR4 3000 (PC4 24000) Desktop Memory Model CMU16GX4M2C3000C16R 16 GB",
+    "brand": "Corsair",
+    "category": "ram",
+    "source": "docyx/pc-part-dataset (name only); unverified",
+    "verified": false,
+    "verifiedSource": null,
+    "verifiedAt": null,
+    "compat": {
+      "type": null,
+      "speedMt": null,
+      "modules": null,
+      "capacityPerModuleGB": null
+    }
+  },
+  {
+    "price": null,
+    "currency": null,
+    "priceUpdatedAt": null,
+    "imageUrl": null,
+    "id": "ram-corsair-corsair-vengeance-lpx-16gb-2-x-8gb-288-pin-ddr4-sdram-dd",
+    "name": "Corsair CORSAIR Vengeance LPX 16GB (2 x 8GB) 288-Pin DDR4 SDRAM DDR4 3000 (PC4 24000) Desktop Memory Model CMK16GX4M2C3000C16W 16 GB",
+    "brand": "Corsair",
+    "category": "ram",
+    "source": "docyx/pc-part-dataset (name only); unverified",
+    "verified": false,
+    "verifiedSource": null,
+    "verifiedAt": null,
+    "compat": {
+      "type": null,
+      "speedMt": null,
+      "modules": null,
+      "capacityPerModuleGB": null
+    }
+  },
+  {
+    "price": null,
+    "currency": null,
+    "priceUpdatedAt": null,
+    "imageUrl": null,
+    "id": "ram-corsair-corsair-vengeance-lpx-64gb-4-x-16gb-288-pin-ddr4-sdram-d",
+    "name": "Corsair CORSAIR Vengeance LPX 64GB (4 x 16GB) 288-Pin DDR4 SDRAM DDR4 3200 (PC4 25600) Desktop Memory Model CMK64GX4M4D3200C16 64 GB",
+    "brand": "Corsair",
+    "category": "ram",
+    "source": "docyx/pc-part-dataset (name only); unverified",
+    "verified": false,
+    "verifiedSource": null,
+    "verifiedAt": null,
+    "compat": {
+      "type": null,
+      "speedMt": null,
+      "modules": null,
+      "capacityPerModuleGB": null
+    }
+  },
+  {
+    "price": null,
+    "currency": null,
+    "priceUpdatedAt": null,
+    "imageUrl": null,
+    "id": "ram-geil-geil-evo-potenza-amd-32gb-2-x-16gb-288-pin-ddr4-sdram-ddr4-",
+    "name": "GeIL GeIL EVO POTENZA AMD 32GB (2 x 16GB) 288-Pin DDR4 SDRAM DDR4 3200 (PC4 25600) Desktop Memory Model GAPB432GB3200C16ADC 32 GB",
+    "brand": "GeIL",
+    "category": "ram",
+    "source": "docyx/pc-part-dataset (name only); unverified",
+    "verified": false,
+    "verifiedSource": null,
+    "verifiedAt": null,
+    "compat": {
+      "type": null,
+      "speedMt": null,
+      "modules": null,
+      "capacityPerModuleGB": null
+    }
+  },
+  {
+    "price": null,
+    "currency": null,
+    "priceUpdatedAt": null,
+    "imageUrl": null,
     "id": "ram-kingston-fury-beast-ddr4-16gb-kf432c16bbk2-16",
     "name": "Kingston FURY Beast DDR4 16GB (2x8GB) 3200",
     "brand": "Kingston",
@@ -107,6 +187,26 @@
       "speedMt": 6000,
       "modules": 2,
       "capacityPerModuleGB": 16
+    }
+  },
+  {
+    "price": null,
+    "currency": null,
+    "priceUpdatedAt": null,
+    "imageUrl": null,
+    "id": "ram-teamgroup-team-t-force-night-hawk-rgb-16gb-2-x-8gb-288-pin-ddr4-",
+    "name": "TEAMGROUP Team T-Force Night Hawk RGB 16GB (2 x 8GB) 288-Pin DDR4 SDRAM DDR4 3600 (PC4 28800) Desktop Memory Model TF1D416G3600HC18JDC01 16 GB",
+    "brand": "TEAMGROUP",
+    "category": "ram",
+    "source": "docyx/pc-part-dataset (name only); unverified",
+    "verified": false,
+    "verifiedSource": null,
+    "verifiedAt": null,
+    "compat": {
+      "type": null,
+      "speedMt": null,
+      "modules": null,
+      "capacityPerModuleGB": null
     }
   }
 ]

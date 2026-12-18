@@ -24,6 +24,26 @@
     "currency": null,
     "priceUpdatedAt": null,
     "imageUrl": null,
+    "id": "cooler-arctic-liquid-freezer-iii-pro-360",
+    "name": "ARCTIC Liquid Freezer III Pro 360",
+    "brand": "ARCTIC",
+    "category": "cooler",
+    "source": "docyx/pc-part-dataset (name only); unverified",
+    "verified": false,
+    "verifiedSource": null,
+    "verifiedAt": null,
+    "compat": {
+      "supportedSockets": null,
+      "heightMm": null,
+      "radiatorSizeMm": null,
+      "tdpRatingW": null
+    }
+  },
+  {
+    "price": null,
+    "currency": null,
+    "priceUpdatedAt": null,
+    "imageUrl": null,
     "id": "cooler-be-quiet-pure-rock-2-black",
     "name": "be quiet! Pure Rock 2 Black",
     "brand": "be quiet!",
@@ -94,6 +114,66 @@
     "currency": null,
     "priceUpdatedAt": null,
     "imageUrl": null,
+    "id": "cooler-noctua-nh-d15-chromax-black",
+    "name": "Noctua NH-D15 chromax.black",
+    "brand": "Noctua",
+    "category": "cooler",
+    "source": "docyx/pc-part-dataset (name only); unverified",
+    "verified": false,
+    "verifiedSource": null,
+    "verifiedAt": null,
+    "compat": {
+      "supportedSockets": null,
+      "heightMm": null,
+      "radiatorSizeMm": null,
+      "tdpRatingW": null
+    }
+  },
+  {
+    "price": null,
+    "currency": null,
+    "priceUpdatedAt": null,
+    "imageUrl": null,
+    "id": "cooler-nzxt-kraken-360",
+    "name": "NZXT Kraken 360",
+    "brand": "NZXT",
+    "category": "cooler",
+    "source": "docyx/pc-part-dataset (name only); unverified",
+    "verified": false,
+    "verifiedSource": null,
+    "verifiedAt": null,
+    "compat": {
+      "supportedSockets": null,
+      "heightMm": null,
+      "radiatorSizeMm": null,
+      "tdpRatingW": null
+    }
+  },
+  {
+    "price": null,
+    "currency": null,
+    "priceUpdatedAt": null,
+    "imageUrl": null,
+    "id": "cooler-thermalright-aqua-elite-v3",
+    "name": "Thermalright Aqua Elite V3",
+    "brand": "Thermalright",
+    "category": "cooler",
+    "source": "docyx/pc-part-dataset (name only); unverified",
+    "verified": false,
+    "verifiedSource": null,
+    "verifiedAt": null,
+    "compat": {
+      "supportedSockets": null,
+      "heightMm": null,
+      "radiatorSizeMm": null,
+      "tdpRatingW": null
+    }
+  },
+  {
+    "price": null,
+    "currency": null,
+    "priceUpdatedAt": null,
+    "imageUrl": null,
     "id": "cooler-thermalright-peerless-assassin-120-se",
     "name": "Thermalright Peerless Assassin 120 SE",
     "brand": "Thermalright",
@@ -111,6 +191,26 @@
         "LGA1700"
       ],
       "heightMm": 155,
+      "radiatorSizeMm": null,
+      "tdpRatingW": null
+    }
+  },
+  {
+    "price": null,
+    "currency": null,
+    "priceUpdatedAt": null,
+    "imageUrl": null,
+    "id": "cooler-thermalright-phantom-spirit-120-se-argb",
+    "name": "Thermalright Phantom Spirit 120 SE ARGB",
+    "brand": "Thermalright",
+    "category": "cooler",
+    "source": "docyx/pc-part-dataset (name only); unverified",
+    "verified": false,
+    "verifiedSource": null,
+    "verifiedAt": null,
+    "compat": {
+      "supportedSockets": null,
+      "heightMm": null,
       "radiatorSizeMm": null,
       "tdpRatingW": null
     }

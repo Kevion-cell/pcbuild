@@ -4,6 +4,69 @@
     "currency": null,
     "priceUpdatedAt": null,
     "imageUrl": null,
+    "id": "case-cooler-master-masterbox-q300l",
+    "name": "Cooler Master MasterBox Q300L",
+    "brand": "Cooler Master",
+    "category": "case",
+    "source": "docyx/pc-part-dataset (name only); unverified",
+    "verified": false,
+    "verifiedSource": null,
+    "verifiedAt": null,
+    "compat": {
+      "formFactorSupport": null,
+      "maxGpuLengthMm": null,
+      "maxCoolerHeightMm": null,
+      "psuSupport": null,
+      "radiatorSupportMm": null
+    }
+  },
+  {
+    "price": null,
+    "currency": null,
+    "priceUpdatedAt": null,
+    "imageUrl": null,
+    "id": "case-corsair-3500x-argb",
+    "name": "Corsair 3500X ARGB",
+    "brand": "Corsair",
+    "category": "case",
+    "source": "docyx/pc-part-dataset (name only); unverified",
+    "verified": false,
+    "verifiedSource": null,
+    "verifiedAt": null,
+    "compat": {
+      "formFactorSupport": null,
+      "maxGpuLengthMm": null,
+      "maxCoolerHeightMm": null,
+      "psuSupport": null,
+      "radiatorSupportMm": null
+    }
+  },
+  {
+    "price": null,
+    "currency": null,
+    "priceUpdatedAt": null,
+    "imageUrl": null,
+    "id": "case-corsair-4000d-airflow",
+    "name": "Corsair 4000D Airflow",
+    "brand": "Corsair",
+    "category": "case",
+    "source": "docyx/pc-part-dataset (name only); unverified",
+    "verified": false,
+    "verifiedSource": null,
+    "verifiedAt": null,
+    "compat": {
+      "formFactorSupport": null,
+      "maxGpuLengthMm": null,
+      "maxCoolerHeightMm": null,
+      "psuSupport": null,
+      "radiatorSupportMm": null
+    }
+  },
+  {
+    "price": null,
+    "currency": null,
+    "priceUpdatedAt": null,
+    "imageUrl": null,
     "id": "case-fractal-pop-air-black-solid",
     "name": "Fractal Design Pop Air Black Solid",
     "brand": "Fractal Design",
@@ -61,6 +124,48 @@
         120,
         240
       ]
+    }
+  },
+  {
+    "price": null,
+    "currency": null,
+    "priceUpdatedAt": null,
+    "imageUrl": null,
+    "id": "case-lian-li-lancool-207",
+    "name": "Lian Li Lancool 207",
+    "brand": "Lian Li",
+    "category": "case",
+    "source": "docyx/pc-part-dataset (name only); unverified",
+    "verified": false,
+    "verifiedSource": null,
+    "verifiedAt": null,
+    "compat": {
+      "formFactorSupport": null,
+      "maxGpuLengthMm": null,
+      "maxCoolerHeightMm": null,
+      "psuSupport": null,
+      "radiatorSupportMm": null
+    }
+  },
+  {
+    "price": null,
+    "currency": null,
+    "priceUpdatedAt": null,
+    "imageUrl": null,
+    "id": "case-montech-xr",
+    "name": "Montech XR",
+    "brand": "Montech",
+    "category": "case",
+    "source": "docyx/pc-part-dataset (name only); unverified",
+    "verified": false,
+    "verifiedSource": null,
+    "verifiedAt": null,
+    "compat": {
+      "formFactorSupport": null,
+      "maxGpuLengthMm": null,
+      "maxCoolerHeightMm": null,
+      "psuSupport": null,
+      "radiatorSupportMm": null
     }
   },
   {
@@ -127,6 +232,27 @@
         360,
         420
       ]
+    }
+  },
+  {
+    "price": null,
+    "currency": null,
+    "priceUpdatedAt": null,
+    "imageUrl": null,
+    "id": "case-phanteks-xt-pro",
+    "name": "Phanteks XT PRO",
+    "brand": "Phanteks",
+    "category": "case",
+    "source": "docyx/pc-part-dataset (name only); unverified",
+    "verified": false,
+    "verifiedSource": null,
+    "verifiedAt": null,
+    "compat": {
+      "formFactorSupport": null,
+      "maxGpuLengthMm": null,
+      "maxCoolerHeightMm": null,
+      "psuSupport": null,
+      "radiatorSupportMm": null
     }
   }
 ]

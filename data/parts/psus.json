@@ -67,5 +67,152 @@
       "formFactor": "ATX",
       "availableConnectors": null
     }
+  },
+  {
+    "price": null,
+    "currency": null,
+    "priceUpdatedAt": null,
+    "imageUrl": null,
+    "id": "psu-corsair-rm850x-2024",
+    "name": "Corsair RM850x (2024)",
+    "brand": "Corsair",
+    "category": "psu",
+    "source": "docyx/pc-part-dataset (name only); unverified",
+    "verified": false,
+    "verifiedSource": null,
+    "verifiedAt": null,
+    "compat": {
+      "wattageW": null,
+      "efficiency": null,
+      "modular": null,
+      "formFactor": null,
+      "availableConnectors": null
+    }
+  },
+  {
+    "price": null,
+    "currency": null,
+    "priceUpdatedAt": null,
+    "imageUrl": null,
+    "id": "psu-corsair-sf1000-2024",
+    "name": "Corsair SF1000 (2024)",
+    "brand": "Corsair",
+    "category": "psu",
+    "source": "docyx/pc-part-dataset (name only); unverified",
+    "verified": false,
+    "verifiedSource": null,
+    "verifiedAt": null,
+    "compat": {
+      "wattageW": null,
+      "efficiency": null,
+      "modular": null,
+      "formFactor": null,
+      "availableConnectors": null
+    }
+  },
+  {
+    "price": null,
+    "currency": null,
+    "priceUpdatedAt": null,
+    "imageUrl": null,
+    "id": "psu-msi-mag-a550bn",
+    "name": "MSI MAG A550BN",
+    "brand": "MSI",
+    "category": "psu",
+    "source": "docyx/pc-part-dataset (name only); unverified",
+    "verified": false,
+    "verifiedSource": null,
+    "verifiedAt": null,
+    "compat": {
+      "wattageW": null,
+      "efficiency": null,
+      "modular": null,
+      "formFactor": null,
+      "availableConnectors": null
+    }
+  },
+  {
+    "price": null,
+    "currency": null,
+    "priceUpdatedAt": null,
+    "imageUrl": null,
+    "id": "psu-msi-mag-a650bn",
+    "name": "MSI MAG A650BN",
+    "brand": "MSI",
+    "category": "psu",
+    "source": "docyx/pc-part-dataset (name only); unverified",
+    "verified": false,
+    "verifiedSource": null,
+    "verifiedAt": null,
+    "compat": {
+      "wattageW": null,
+      "efficiency": null,
+      "modular": null,
+      "formFactor": null,
+      "availableConnectors": null
+    }
+  },
+  {
+    "price": null,
+    "currency": null,
+    "priceUpdatedAt": null,
+    "imageUrl": null,
+    "id": "psu-msi-mag-a650gl",
+    "name": "MSI MAG A650GL",
+    "brand": "MSI",
+    "category": "psu",
+    "source": "docyx/pc-part-dataset (name only); unverified",
+    "verified": false,
+    "verifiedSource": null,
+    "verifiedAt": null,
+    "compat": {
+      "wattageW": null,
+      "efficiency": null,
+      "modular": null,
+      "formFactor": null,
+      "availableConnectors": null
+    }
+  },
+  {
+    "price": null,
+    "currency": null,
+    "priceUpdatedAt": null,
+    "imageUrl": null,
+    "id": "psu-msi-mag-a750gl-pcie5",
+    "name": "MSI MAG A750GL PCIE5",
+    "brand": "MSI",
+    "category": "psu",
+    "source": "docyx/pc-part-dataset (name only); unverified",
+    "verified": false,
+    "verifiedSource": null,
+    "verifiedAt": null,
+    "compat": {
+      "wattageW": null,
+      "efficiency": null,
+      "modular": null,
+      "formFactor": null,
+      "availableConnectors": null
+    }
+  },
+  {
+    "price": null,
+    "currency": null,
+    "priceUpdatedAt": null,
+    "imageUrl": null,
+    "id": "psu-msi-mag-a850gl-pcie5",
+    "name": "MSI MAG A850GL PCIE5",
+    "brand": "MSI",
+    "category": "psu",
+    "source": "docyx/pc-part-dataset (name only); unverified",
+    "verified": false,
+    "verifiedSource": null,
+    "verifiedAt": null,
+    "compat": {
+      "wattageW": null,
+      "efficiency": null,
+      "modular": null,
+      "formFactor": null,
+      "availableConnectors": null
+    }
   }
 ]

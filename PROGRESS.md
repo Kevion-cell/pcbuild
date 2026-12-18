@@ -125,6 +125,14 @@ Deployment notes:
 - Catalog totals: 5 CPUs, 5 motherboards, 5 RAM kits, 4 GPUs, 3 PSUs, 4 cases, 5 coolers (31 parts).
 - 34 tests pass and the production export builds.
 
+### Checkpoint 9: ten parts per category
+
+- Every category now has 10 parts (70 total). Existing verified parts count toward the 10.
+- The seed script fills each category from the raw dataset by name only. Compatibility fields for those parts stay null; the raw data never supplies a compat value.
+- Name filters keep modern supported-platform parts (Ryzen 5000/7000/9000, Intel 12th to 14th gen, B550/B650/B760/X570/X670/Z690/Z790 boards, RTX 30/40 and RX 6000/7000 GPUs, DDR4/DDR5 kits). Exact duplicates and known product-line repeats are skipped.
+- 27 parts are verified and 43 are unverified placeholders. Unverified parts produce unknown-value warnings by design.
+- 34 tests pass and the production export builds.
+
 ## Seeded parts
 
 ### Verified demo builds
