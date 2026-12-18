@@ -1,0 +1,310 @@
+// Seeds the Milestone 1 parts subset.
+//
+// Raw dataset files in data/raw/ (docyx/pc-part-dataset, MIT) are gitignored.
+// They are only ever used here for non-compatibility metadata (names). Every
+// compatibility field below is hand-curated from manufacturer spec pages and
+// is never copied from the raw dataset.
+//
+// Usage: node scripts/seed-subset.mjs
+
+import { readFileSync, writeFileSync } from "node:fs";
+import { dirname, join } from "node:path";
+import { fileURLToPath } from "node:url";
+
+const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
+const LAST_UPDATED = "2026-12-18";
+const VERIFIED_AT = "2026-12-18";
+
+const RAW_FILES = {
+  cpu: "cpu.json",
+  motherboard: "motherboard.json",
+  ram: "memory.json",
+  gpu: "video-card.json",
+  psu: "power-supply.json",
+  case: "case.json",
+  cooler: "cpu-cooler.json",
+};
+
+const SOURCES = {
+  intel: "https://www.intel.com/content/www/us/en/products/sku/134586/intel-core-i512400-processor-18m-cache-up-to-4-40-ghz/specifications.html",
+  amd: "https://www.amd.com/en/products/processors/desktops/ryzen/7000-series/amd-ryzen-5-7600.html",
+  msiB760: "https://www.msi.com/Motherboard/PRO-B760M-P-DDR4/Specification",
+  msiB650: "https://www.msi.com/Motherboard/PRO-B650M-A-WIFI/Specification",
+  kingstonDdr4: "https://www.kingston.com/en/memory/search?partid=KF432C16BBK2%2F16",
+  kingstonDdr5: "https://www.kingston.com/en/memory/search?partid=KF560C36BBE2K2%2F32",
+  gigabyte4070: "https://www.gigabyte.com/Graphics-Card/GV-N4070WF3OC-12GD-rev-10/sp",
+  gigabyte4060: "https://www.gigabyte.com/Graphics-Card/GV-N4060WF2OC-8GD/sp",
+  nvidia4070: "https://www.nvidia.com/en-us/geforce/graphics-cards/40-series/rtx-4070-family/",
+  nvidia4060: "https://www.nvidia.com/en-us/geforce/graphics-cards/40-series/rtx-4060-4060ti/",
+  corsair: "https://www.corsair.com/us/en/p/psu/cp-9020262-na/rme-series-rm750e-fully-modular-low-noise-atx-power-supply-cp-9020262-na",
+  fractal: "https://www.fractal-design.com/products/cases/pop/pop-air/black-solid/",
+  deepcool: "https://www.deepcool.com/products/Cooling/AirCoolers/AK400-CPU-Cooler/2021/14125.shtml",
+};
+
+const CURATED = "hand-curated; manufacturer spec";
+
+function part(fields) {
+  return {
+    price: null,
+    currency: null,
+    priceUpdatedAt: null,
+    imageUrl: null,
+    ...fields,
+  };
+}
+
+const verified = [
+  part({
+    id: "cpu-intel-core-i5-12400",
+    name: "Intel Core i5-12400",
+    brand: "Intel",
+    category: "cpu",
+    source: CURATED,
+    verified: true,
+    verifiedSource: [SOURCES.intel],
+    verifiedAt: VERIFIED_AT,
+    compat: { socket: "LGA1700", tdpW: 65, maxPowerDrawW: 117, integratedGraphics: true },
+  }),
+  part({
+    id: "cpu-amd-ryzen-5-7600",
+    name: "AMD Ryzen 5 7600",
+    brand: "AMD",
+    category: "cpu",
+    source: CURATED,
+    verified: true,
+    verifiedSource: [SOURCES.amd],
+    verifiedAt: VERIFIED_AT,
+    // AMD's page lists Default TDP 65W and no max power / PPT row.
+    compat: { socket: "AM5", tdpW: 65, maxPowerDrawW: null, integratedGraphics: true },
+  }),
+  part({
+    id: "mb-msi-pro-b760m-p-ddr4",
+    name: "MSI PRO B760M-P DDR4",
+    brand: "MSI",
+    category: "motherboard",
+    source: CURATED,
+    verified: true,
+    verifiedSource: [SOURCES.msiB760],
+    verifiedAt: VERIFIED_AT,
+    compat: {
+      socket: "LGA1700",
+      chipset: "B760",
+      ramType: "DDR4",
+      ramSlots: 4,
+      maxRamGB: 128,
+      formFactor: "Micro-ATX",
+      biosWarning: null,
+    },
+  }),
+  part({
+    id: "mb-msi-pro-b650m-a-wifi",
+    name: "MSI PRO B650M-A WIFI",
+    brand: "MSI",
+    category: "motherboard",
+    source: CURATED,
+    verified: true,
+    verifiedSource: [SOURCES.msiB650],
+    verifiedAt: VERIFIED_AT,
+    compat: {
+      socket: "AM5",
+      chipset: "B650",
+      ramType: "DDR5",
+      ramSlots: 4,
+      maxRamGB: 256,
+      formFactor: "Micro-ATX",
+      biosWarning: null,
+    },
+  }),
+  part({
+    id: "ram-kingston-fury-beast-ddr4-16gb-kf432c16bbk2-16",
+    name: "Kingston FURY Beast DDR4 16GB (2x8GB) 3200",
+    brand: "Kingston",
+    category: "ram",
+    source: CURATED,
+    verified: true,
+    verifiedSource: [SOURCES.kingstonDdr4],
+    verifiedAt: VERIFIED_AT,
+    compat: { type: "DDR4", speedMt: 3200, modules: 2, capacityPerModuleGB: 8 },
+  }),
+  part({
+    id: "ram-kingston-fury-beast-ddr5-32gb-kf560c36bbe2k2-32",
+    name: "Kingston FURY Beast DDR5 32GB (2x16GB) 6000 CL36",
+    brand: "Kingston",
+    category: "ram",
+    source: CURATED,
+    verified: true,
+    verifiedSource: [SOURCES.kingstonDdr5],
+    verifiedAt: VERIFIED_AT,
+    compat: { type: "DDR5", speedMt: 6000, modules: 2, capacityPerModuleGB: 16 },
+  }),
+  part({
+    id: "gpu-gigabyte-rtx-4070-windforce-oc-12g",
+    name: "Gigabyte GeForce RTX 4070 WINDFORCE OC 12G",
+    brand: "Gigabyte",
+    category: "gpu",
+    source: CURATED,
+    verified: true,
+    // Board length from Gigabyte; board power from NVIDIA's RTX 4070 page.
+    verifiedSource: [SOURCES.gigabyte4070, SOURCES.nvidia4070],
+    verifiedAt: VERIFIED_AT,
+    compat: { lengthMm: 261, tdpW: null, powerDrawW: 200, powerConnectors: null },
+  }),
+  part({
+    id: "gpu-gigabyte-rtx-4060-windforce-oc-8g",
+    name: "Gigabyte GeForce RTX 4060 WINDFORCE OC 8G",
+    brand: "Gigabyte",
+    category: "gpu",
+    source: CURATED,
+    verified: true,
+    // Board length from Gigabyte; board power from NVIDIA's RTX 4060 page.
+    verifiedSource: [SOURCES.gigabyte4060, SOURCES.nvidia4060],
+    verifiedAt: VERIFIED_AT,
+    compat: { lengthMm: 192, tdpW: null, powerDrawW: 115, powerConnectors: null },
+  }),
+  part({
+    id: "psu-corsair-rm750e",
+    name: "Corsair RM750e 750W ATX Power Supply",
+    brand: "Corsair",
+    category: "psu",
+    source: CURATED,
+    verified: true,
+    verifiedSource: [SOURCES.corsair],
+    verifiedAt: VERIFIED_AT,
+    // Efficiency, modularity and connectors are not read by Milestone 1 rules,
+    // so they were not verified and stay null.
+    compat: {
+      wattageW: 750,
+      efficiency: null,
+      modular: null,
+      formFactor: "ATX",
+      availableConnectors: null,
+    },
+  }),
+  part({
+    id: "case-fractal-pop-air-black-solid",
+    name: "Fractal Design Pop Air Black Solid",
+    brand: "Fractal Design",
+    category: "case",
+    source: CURATED,
+    verified: true,
+    verifiedSource: [SOURCES.fractal],
+    verifiedAt: VERIFIED_AT,
+    compat: {
+      formFactorSupport: ["ATX", "Micro-ATX", "Mini-ITX"],
+      // 405 mm is the GPU limit with the front fan mounted.
+      maxGpuLengthMm: 405,
+      maxCoolerHeightMm: 170,
+      psuSupport: ["ATX"],
+      radiatorSupportMm: [120, 240, 280],
+    },
+  }),
+  part({
+    id: "cooler-deepcool-ak400",
+    name: "DeepCool AK400",
+    brand: "DeepCool",
+    category: "cooler",
+    source: CURATED,
+    verified: true,
+    verifiedSource: [SOURCES.deepcool],
+    verifiedAt: VERIFIED_AT,
+    compat: {
+      supportedSockets: ["AM4", "AM5", "LGA1700"],
+      heightMm: 155,
+      radiatorSizeMm: null,
+      tdpRatingW: 220,
+    },
+  }),
+];
+
+const unverified = [
+  part({
+    id: "cooler-be-quiet-pure-rock-2-black",
+    name: "be quiet! Pure Rock 2 Black",
+    brand: "be quiet!",
+    category: "cooler",
+    source: "docyx/pc-part-dataset seed; unverified (spec page blocked)",
+    verified: false,
+    verifiedSource: null,
+    verifiedAt: null,
+    // Not verified against a manufacturer spec page. No field filled from memory.
+    compat: { supportedSockets: null, heightMm: null, radiatorSizeMm: null, tdpRatingW: null },
+  }),
+];
+
+function readRaw(category) {
+  try {
+    const data = JSON.parse(readFileSync(join(ROOT, "data", "raw", RAW_FILES[category]), "utf8"));
+    return Array.isArray(data) ? data : null;
+  } catch {
+    return null;
+  }
+}
+
+// One AIO in the unverified remainder. Only its name comes from the raw
+// dataset; all compatibility fields stay unknown (null) until hand-checked.
+const rawCoolers = readRaw("cooler");
+const aio = rawCoolers?.find((r) => r.name === "ARCTIC Liquid Freezer III 360");
+if (aio) {
+  unverified.push(
+    part({
+      id: "cooler-arctic-liquid-freezer-iii-360",
+      name: aio.name,
+      brand: "ARCTIC",
+      category: "cooler",
+      source: "docyx/pc-part-dataset (name only); unverified",
+      verified: false,
+      verifiedSource: null,
+      verifiedAt: null,
+      compat: { supportedSockets: null, heightMm: null, radiatorSizeMm: null, tdpRatingW: null },
+    }),
+  );
+} else {
+  console.warn("raw cooler data not found; skipping the unverified AIO");
+}
+
+const all = [...verified, ...unverified].sort((a, b) => a.id.localeCompare(b.id));
+
+const ids = all.map((p) => p.id);
+if (new Set(ids).size !== ids.length) throw new Error("duplicate part ids");
+for (const p of all.filter((x) => x.verified)) {
+  if (!Array.isArray(p.verifiedSource) || p.verifiedSource.length === 0) {
+    throw new Error(`${p.id}: verified part needs a non-empty verifiedSource`);
+  }
+  if (!p.verifiedAt) throw new Error(`${p.id}: verified part needs verifiedAt`);
+}
+
+const FILES = {
+  cpus: "cpu",
+  motherboards: "motherboard",
+  ram: "ram",
+  gpus: "gpu",
+  psus: "psu",
+  cases: "case",
+  coolers: "cooler",
+};
+
+for (const [file, category] of Object.entries(FILES)) {
+  const parts = all.filter((p) => p.category === category);
+  writeFileSync(join(ROOT, "data", "parts", `${file}.json`), `${JSON.stringify(parts, null, 2)}\n`);
+  console.log(`${file}.json: ${parts.length} parts`);
+}
+
+const meta = {
+  lastUpdated: LAST_UPDATED,
+  sources: [
+    {
+      name: "pc-part-dataset (docyx, MIT)",
+      url: "https://github.com/docyx/pc-part-dataset",
+      note: "Seed source only; compatibility fields are hand-curated/verified per part.",
+    },
+    {
+      name: "Manufacturer specification pages",
+      url: "see each verified part's verifiedSource",
+      note: "Used to hand-verify every compatibility field read by a Milestone 1 rule.",
+    },
+  ],
+  notes:
+    "Milestone 1 seed subset: two fully verified demo builds plus an unverified remainder. Prices are hidden (null). Unknown specs produce warnings. Unverified parts are not hand-checked against manufacturer specs.",
+};
+writeFileSync(join(ROOT, "data", "meta.json"), `${JSON.stringify(meta, null, 2)}\n`);
+console.log("meta.json written");

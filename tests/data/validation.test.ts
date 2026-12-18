@@ -50,8 +50,9 @@ const byCategory: Record<string, AnyPart[]> = {
 // was checked against a manufacturer spec page. A field may be null only when
 // the manufacturer does not publish it (rules warn on unknown). Unused fields
 // may be null and do not block verified:true.
-// For CPU/GPU power, the rule reads maxPowerDrawW ?? tdpW, so at least one of
-// those two must be non-null when verified.
+// CPU power reads maxPowerDrawW ?? tdpW. GPU power reads powerDrawW ?? tdpW.
+// At least one of the pair must be non-null when verified.
+// Radiator size is only read for AIO coolers; air coolers may leave it null.
 const RULE_USED_FIELDS: Record<string, string[]> = {
   cpu: ["socket", "integratedGraphics"],
   motherboard: ["socket", "ramType", "ramSlots", "maxRamGB", "formFactor"],
@@ -59,7 +60,8 @@ const RULE_USED_FIELDS: Record<string, string[]> = {
   gpu: ["lengthMm"],
   psu: ["wattageW", "formFactor"],
   case: ["formFactorSupport", "maxGpuLengthMm", "maxCoolerHeightMm", "psuSupport", "radiatorSupportMm"],
-  cooler: ["supportedSockets", "heightMm", "radiatorSizeMm", "tdpRatingW"],
+  // radiatorSizeMm is only read for AIO coolers; air coolers may leave it null.
+  cooler: ["supportedSockets", "heightMm", "tdpRatingW"],
 };
 
 function hasAnyNonNull(compat: Record<string, unknown>, fields: string[]): boolean {
@@ -87,13 +89,21 @@ export function validateVerifiedPart(p: AnyPart): string[] {
       errors.push(`${p.id}: verified part has null rule-used field ${field}`);
     }
   }
-  // Power fallback fields: rule reads maxPowerDrawW ?? tdpW.
+  // Power fallback fields: CPU reads maxPowerDrawW ?? tdpW; GPU reads powerDrawW ?? tdpW.
   if (p.category === "cpu" || p.category === "gpu") {
-    for (const f of ["tdpW", "maxPowerDrawW"]) {
+    const [primary, fallback] = p.category === "cpu" ? ["maxPowerDrawW", "tdpW"] : ["powerDrawW", "tdpW"];
+    for (const f of [primary, fallback]) {
       if (!Object.prototype.hasOwnProperty.call(p.compat, f)) errors.push(`${p.id}: missing field ${f}`);
     }
-    if (!hasAnyNonNull(p.compat, ["maxPowerDrawW", "tdpW"])) {
-      errors.push(`${p.id}: verified ${p.category} needs maxPowerDrawW or tdpW (rule-used power)`);
+    if (!hasAnyNonNull(p.compat, [primary, fallback])) {
+      errors.push(`${p.id}: verified ${p.category} needs ${primary} or ${fallback} (rule-used power)`);
+    }
+  }
+  // Radiator size is optional (air coolers), but must be a positive number when present.
+  if (p.category === "cooler") {
+    const rad = p.compat.radiatorSizeMm;
+    if (rad !== null && rad !== undefined && (typeof rad !== "number" || rad <= 0)) {
+      errors.push(`${p.id}: radiatorSizeMm must be a positive number when present`);
     }
   }
   return errors;

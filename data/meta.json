@@ -1,11 +1,16 @@
 {
-  "lastUpdated": "2026-05-08",
+  "lastUpdated": "2026-12-18",
   "sources": [
     {
       "name": "pc-part-dataset (docyx, MIT)",
       "url": "https://github.com/docyx/pc-part-dataset",
       "note": "Seed source only; compatibility fields are hand-curated/verified per part."
+    },
+    {
+      "name": "Manufacturer specification pages",
+      "url": "see each verified part's verifiedSource",
+      "note": "Used to hand-verify every compatibility field read by a Milestone 1 rule."
     }
   ],
-  "notes": "Milestone 1 placeholder data. Prices are not shown. Unknown specs produce warnings. Unverified parts are not hand-checked against manufacturer specs."
+  "notes": "Milestone 1 seed subset: two fully verified demo builds plus an unverified remainder. Prices are hidden (null). Unknown specs produce warnings. Unverified parts are not hand-checked against manufacturer specs."
 }

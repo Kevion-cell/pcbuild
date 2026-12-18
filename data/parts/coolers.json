@@ -1,22 +1,68 @@
-﻿[
+[
   {
-    "id": "cooler-placeholder",
-    "name": "Placeholder Cooler",
-    "brand": "Generic",
-    "category": "cooler",
     "price": null,
     "currency": null,
     "priceUpdatedAt": null,
     "imageUrl": null,
-    "source": "placeholder",
+    "id": "cooler-arctic-liquid-freezer-iii-360",
+    "name": "ARCTIC Liquid Freezer III 360",
+    "brand": "ARCTIC",
+    "category": "cooler",
+    "source": "docyx/pc-part-dataset (name only); unverified",
     "verified": false,
     "verifiedSource": null,
     "verifiedAt": null,
     "compat": {
-      "supportedSockets": ["AM4", "AM5", "LGA1700"],
+      "supportedSockets": null,
+      "heightMm": null,
+      "radiatorSizeMm": null,
+      "tdpRatingW": null
+    }
+  },
+  {
+    "price": null,
+    "currency": null,
+    "priceUpdatedAt": null,
+    "imageUrl": null,
+    "id": "cooler-be-quiet-pure-rock-2-black",
+    "name": "be quiet! Pure Rock 2 Black",
+    "brand": "be quiet!",
+    "category": "cooler",
+    "source": "docyx/pc-part-dataset seed; unverified (spec page blocked)",
+    "verified": false,
+    "verifiedSource": null,
+    "verifiedAt": null,
+    "compat": {
+      "supportedSockets": null,
+      "heightMm": null,
+      "radiatorSizeMm": null,
+      "tdpRatingW": null
+    }
+  },
+  {
+    "price": null,
+    "currency": null,
+    "priceUpdatedAt": null,
+    "imageUrl": null,
+    "id": "cooler-deepcool-ak400",
+    "name": "DeepCool AK400",
+    "brand": "DeepCool",
+    "category": "cooler",
+    "source": "hand-curated; manufacturer spec",
+    "verified": true,
+    "verifiedSource": [
+      "https://www.deepcool.com/products/Cooling/AirCoolers/AK400-CPU-Cooler/2021/14125.shtml"
+    ],
+    "verifiedAt": "2026-12-18",
+    "compat": {
+      "supportedSockets": [
+        "AM4",
+        "AM5",
+        "LGA1700"
+      ],
       "heightMm": 155,
       "radiatorSizeMm": null,
-      "tdpRatingW": 180
+      "tdpRatingW": 220
     }
   }
 ]

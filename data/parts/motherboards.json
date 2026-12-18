@@ -1,24 +1,51 @@
-﻿[
+[
   {
-    "id": "mb-placeholder-am4",
-    "name": "Placeholder Motherboard AM4",
-    "brand": "Generic",
-    "category": "motherboard",
     "price": null,
     "currency": null,
     "priceUpdatedAt": null,
     "imageUrl": null,
-    "source": "placeholder",
-    "verified": false,
-    "verifiedSource": null,
-    "verifiedAt": null,
+    "id": "mb-msi-pro-b650m-a-wifi",
+    "name": "MSI PRO B650M-A WIFI",
+    "brand": "MSI",
+    "category": "motherboard",
+    "source": "hand-curated; manufacturer spec",
+    "verified": true,
+    "verifiedSource": [
+      "https://www.msi.com/Motherboard/PRO-B650M-A-WIFI/Specification"
+    ],
+    "verifiedAt": "2026-12-18",
     "compat": {
-      "socket": "AM4",
-      "chipset": "B550",
+      "socket": "AM5",
+      "chipset": "B650",
+      "ramType": "DDR5",
+      "ramSlots": 4,
+      "maxRamGB": 256,
+      "formFactor": "Micro-ATX",
+      "biosWarning": null
+    }
+  },
+  {
+    "price": null,
+    "currency": null,
+    "priceUpdatedAt": null,
+    "imageUrl": null,
+    "id": "mb-msi-pro-b760m-p-ddr4",
+    "name": "MSI PRO B760M-P DDR4",
+    "brand": "MSI",
+    "category": "motherboard",
+    "source": "hand-curated; manufacturer spec",
+    "verified": true,
+    "verifiedSource": [
+      "https://www.msi.com/Motherboard/PRO-B760M-P-DDR4/Specification"
+    ],
+    "verifiedAt": "2026-12-18",
+    "compat": {
+      "socket": "LGA1700",
+      "chipset": "B760",
       "ramType": "DDR4",
       "ramSlots": 4,
       "maxRamGB": 128,
-      "formFactor": "ATX",
+      "formFactor": "Micro-ATX",
       "biosWarning": null
     }
   }

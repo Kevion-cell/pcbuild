@@ -1,11 +1,11 @@
 import type { BuildSelection, Part, PartsData } from "@/types/parts";
-import cpus from "../../../data/parts/cpus.json";
-import motherboards from "../../../data/parts/motherboards.json";
-import ram from "../../../data/parts/ram.json";
-import gpus from "../../../data/parts/gpus.json";
-import psus from "../../../data/parts/psus.json";
-import cases from "../../../data/parts/cases.json";
-import coolers from "../../../data/parts/coolers.json";
+import cpus from "../../data/parts/cpus.json";
+import motherboards from "../../data/parts/motherboards.json";
+import ram from "../../data/parts/ram.json";
+import gpus from "../../data/parts/gpus.json";
+import psus from "../../data/parts/psus.json";
+import cases from "../../data/parts/cases.json";
+import coolers from "../../data/parts/coolers.json";
 
 export const partsData: PartsData = {
   cpus: cpus as PartsData["cpus"],

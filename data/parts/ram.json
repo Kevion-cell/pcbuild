@@ -1,22 +1,46 @@
-﻿[
+[
   {
-    "id": "ram-placeholder-ddr4",
-    "name": "Placeholder RAM DDR4",
-    "brand": "Generic",
-    "category": "ram",
     "price": null,
     "currency": null,
     "priceUpdatedAt": null,
     "imageUrl": null,
-    "source": "placeholder",
-    "verified": false,
-    "verifiedSource": null,
-    "verifiedAt": null,
+    "id": "ram-kingston-fury-beast-ddr4-16gb-kf432c16bbk2-16",
+    "name": "Kingston FURY Beast DDR4 16GB (2x8GB) 3200",
+    "brand": "Kingston",
+    "category": "ram",
+    "source": "hand-curated; manufacturer spec",
+    "verified": true,
+    "verifiedSource": [
+      "https://www.kingston.com/en/memory/search?partid=KF432C16BBK2%2F16"
+    ],
+    "verifiedAt": "2026-12-18",
     "compat": {
       "type": "DDR4",
       "speedMt": 3200,
       "modules": 2,
       "capacityPerModuleGB": 8
+    }
+  },
+  {
+    "price": null,
+    "currency": null,
+    "priceUpdatedAt": null,
+    "imageUrl": null,
+    "id": "ram-kingston-fury-beast-ddr5-32gb-kf560c36bbe2k2-32",
+    "name": "Kingston FURY Beast DDR5 32GB (2x16GB) 6000 CL36",
+    "brand": "Kingston",
+    "category": "ram",
+    "source": "hand-curated; manufacturer spec",
+    "verified": true,
+    "verifiedSource": [
+      "https://www.kingston.com/en/memory/search?partid=KF560C36BBE2K2%2F32"
+    ],
+    "verifiedAt": "2026-12-18",
+    "compat": {
+      "type": "DDR5",
+      "speedMt": 6000,
+      "modules": 2,
+      "capacityPerModuleGB": 16
     }
   }
 ]

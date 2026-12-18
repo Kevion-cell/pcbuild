@@ -1,21 +1,47 @@
-﻿[
+[
   {
-    "id": "gpu-placeholder",
-    "name": "Placeholder GPU",
-    "brand": "Generic",
-    "category": "gpu",
     "price": null,
     "currency": null,
     "priceUpdatedAt": null,
     "imageUrl": null,
-    "source": "placeholder",
-    "verified": false,
-    "verifiedSource": null,
-    "verifiedAt": null,
+    "id": "gpu-gigabyte-rtx-4060-windforce-oc-8g",
+    "name": "Gigabyte GeForce RTX 4060 WINDFORCE OC 8G",
+    "brand": "Gigabyte",
+    "category": "gpu",
+    "source": "hand-curated; manufacturer spec",
+    "verified": true,
+    "verifiedSource": [
+      "https://www.gigabyte.com/Graphics-Card/GV-N4060WF2OC-8GD/sp",
+      "https://www.nvidia.com/en-us/geforce/graphics-cards/40-series/rtx-4060-4060ti/"
+    ],
+    "verifiedAt": "2026-12-18",
     "compat": {
-      "lengthMm": 250,
-      "tdpW": 160,
-      "powerDrawW": null,
+      "lengthMm": 192,
+      "tdpW": null,
+      "powerDrawW": 115,
+      "powerConnectors": null
+    }
+  },
+  {
+    "price": null,
+    "currency": null,
+    "priceUpdatedAt": null,
+    "imageUrl": null,
+    "id": "gpu-gigabyte-rtx-4070-windforce-oc-12g",
+    "name": "Gigabyte GeForce RTX 4070 WINDFORCE OC 12G",
+    "brand": "Gigabyte",
+    "category": "gpu",
+    "source": "hand-curated; manufacturer spec",
+    "verified": true,
+    "verifiedSource": [
+      "https://www.gigabyte.com/Graphics-Card/GV-N4070WF3OC-12GD-rev-10/sp",
+      "https://www.nvidia.com/en-us/geforce/graphics-cards/40-series/rtx-4070-family/"
+    ],
+    "verifiedAt": "2026-12-18",
+    "compat": {
+      "lengthMm": 261,
+      "tdpW": null,
+      "powerDrawW": 200,
       "powerConnectors": null
     }
   }

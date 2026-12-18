@@ -1,23 +1,35 @@
-﻿[
+[
   {
-    "id": "case-placeholder",
-    "name": "Placeholder Case",
-    "brand": "Generic",
-    "category": "case",
     "price": null,
     "currency": null,
     "priceUpdatedAt": null,
     "imageUrl": null,
-    "source": "placeholder",
-    "verified": false,
-    "verifiedSource": null,
-    "verifiedAt": null,
+    "id": "case-fractal-pop-air-black-solid",
+    "name": "Fractal Design Pop Air Black Solid",
+    "brand": "Fractal Design",
+    "category": "case",
+    "source": "hand-curated; manufacturer spec",
+    "verified": true,
+    "verifiedSource": [
+      "https://www.fractal-design.com/products/cases/pop/pop-air/black-solid/"
+    ],
+    "verifiedAt": "2026-12-18",
     "compat": {
-      "formFactorSupport": ["ATX", "Micro-ATX", "Mini-ITX"],
-      "maxGpuLengthMm": 330,
-      "maxCoolerHeightMm": 160,
-      "psuSupport": ["ATX"],
-      "radiatorSupportMm": [120, 240]
+      "formFactorSupport": [
+        "ATX",
+        "Micro-ATX",
+        "Mini-ITX"
+      ],
+      "maxGpuLengthMm": 405,
+      "maxCoolerHeightMm": 170,
+      "psuSupport": [
+        "ATX"
+      ],
+      "radiatorSupportMm": [
+        120,
+        240,
+        280
+      ]
     }
   }
 ]

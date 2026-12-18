@@ -1,23 +1,25 @@
-﻿[
+[
   {
-    "id": "psu-placeholder",
-    "name": "Placeholder PSU",
-    "brand": "Generic",
-    "category": "psu",
     "price": null,
     "currency": null,
     "priceUpdatedAt": null,
     "imageUrl": null,
-    "source": "placeholder",
-    "verified": false,
-    "verifiedSource": null,
-    "verifiedAt": null,
+    "id": "psu-corsair-rm750e",
+    "name": "Corsair RM750e 750W ATX Power Supply",
+    "brand": "Corsair",
+    "category": "psu",
+    "source": "hand-curated; manufacturer spec",
+    "verified": true,
+    "verifiedSource": [
+      "https://www.corsair.com/us/en/p/psu/cp-9020262-na/rme-series-rm750e-fully-modular-low-noise-atx-power-supply-cp-9020262-na"
+    ],
+    "verifiedAt": "2026-12-18",
     "compat": {
-      "wattageW": 650,
-      "efficiency": "80+ Bronze",
-      "modular": "no",
+      "wattageW": 750,
+      "efficiency": null,
+      "modular": null,
       "formFactor": "ATX",
-      "availableConnectors": { "pcie8pin": 2, "cpu8pin": 1 }
+      "availableConnectors": null
     }
   }
 ]
