@@ -62,6 +62,16 @@ Commit: `5e81e8d checkpoint 2: seed verified parts subset and demo builds`
 - Added `tests/compat/check.test.ts` with 26 tests: both demo builds clean, power estimates, mismatches, unknown values, iGPU and radiator cases.
 - Full suite: 34 tests pass. Production static export still builds.
 
+### Checkpoint 4: minimal UI
+
+- Replaced the starter page with `src/components/Builder.tsx` (client component) and a thin `src/app/page.tsx` wrapper.
+- Seven part selectors (CPU, motherboard, RAM, GPU, PSU, case, cooler) with "None" and "(unverified)" markers.
+- "Load Build A (Intel)", "Load Build B (AMD)" and "Clear" preset buttons.
+- Live results list with status badges, per-rule reasons, confidence notes and a summary count.
+- Rough power estimate line with the TDP fallback note.
+- Unverified failures show "Likely incompatible (data not hand-checked)".
+- Browser-verified against the static export: Build A shows 392 W and 10 pass / 0 warning / 0 fail / 2 skipped; Build B shows 255 W with the TDP note; a forced LGA1700 CPU on an AM5 board shows 1 fail with the socket reason. No console errors.
+
 ## Seeded parts
 
 ### Verified demo builds
@@ -125,12 +135,11 @@ These parts have `verified: false` and null compatibility fields. They exist to 
 
 ## Known limitations and next steps
 
-- The UI is still the Next.js starter page. The minimal picker UI is not built yet.
+- The UI is minimal by design. No visual polish yet.
 - No prices are shown. All price fields are null.
 - Unverified parts have no compatibility data by design.
 - Deployment to GitHub Pages (D1) is not done yet. The static export has been tested locally only.
 
 Planned next checkpoints:
 
-1. Minimal UI with part selectors, a results list and two demo build presets.
-2. Deployment to GitHub Pages.
+1. Deployment to GitHub Pages.
