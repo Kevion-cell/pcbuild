@@ -101,6 +101,25 @@ export default function Builder() {
         </p>
       </header>
 
+      <details className="rounded-lg border border-neutral-200 p-3 text-sm dark:border-neutral-800">
+        <summary className="cursor-pointer font-medium">How to use</summary>
+        <ol className="mt-2 list-decimal space-y-1 pl-5 opacity-80">
+          <li>Pick parts from the dropdowns, or load Build A / Build B.</li>
+          <li>
+            Results update instantly. Green is compatible, amber is unknown or tight, red is
+            incompatible, gray is skipped.
+          </li>
+          <li>
+            &quot;Data not hand-checked&quot; means the part was not verified against manufacturer
+            specs, so treat a red result as likely, not certain.
+          </li>
+          <li>
+            The power estimate is rough: CPU + GPU + 75 W, with 30 percent headroom for the
+            recommended PSU.
+          </li>
+        </ol>
+      </details>
+
       <section className="flex flex-col gap-4" aria-label="Build presets and parts">
         <div className="flex flex-wrap gap-2">
           <button
