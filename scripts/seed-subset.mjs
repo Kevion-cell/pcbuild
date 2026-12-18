@@ -50,6 +50,13 @@ const SOURCES = {
   kingstonDdr4_32: "https://www.kingston.com/en/memory/search?partid=KF432C16BB1K2%2F32",
   msi4070Ventus: "https://de.msi.com/Graphics-Card/GeForce-RTX-4070-VENTUS-3X-E-12G-OC/Specification",
   coolermaster212: "https://www.coolermaster.com/en-global/products/hyper-212-black-edition/",
+  amd7700x: "https://www.amd.com/en/products/processors/desktops/ryzen/7000-series/amd-ryzen-7-7700x.html",
+  msiB760mA: "https://www.msi.com/Motherboard/PRO-B760M-A-WIFI-DDR4/Specification",
+  msi4060Ventus: "https://www.msi.com/Graphics-Card/GeForce-RTX-4060-VENTUS-2X-BLACK-8G-OC/Specification",
+  corsairRm1000: "https://www.corsair.com/us/en/p/psu/cp-9020264-na/rme-series-rm1000e-fully-modular-low-noise-atx-power-supply-cp-9020264-na",
+  fractalPopMini: "https://www.fractal-design.com/products/cases/pop/pop-mini-air/black-solid/",
+  nzxtH7: "https://nzxt.com/product/h7-flow",
+  thermalrightPa120se: "https://www.thermalright.com/product/peerless-assassin-120-se/",
 };
 
 const CURATED = "hand-curated; manufacturer spec";
@@ -367,6 +374,100 @@ const verified = [
     verifiedAt: VERIFIED_AT,
     compat: { lengthMm: 308, tdpW: null, powerDrawW: 200, powerConnectors: null },
   }),
+  part({
+    id: "cpu-amd-ryzen-7-7700x",
+    name: "AMD Ryzen 7 7700X",
+    brand: "AMD",
+    category: "cpu",
+    source: CURATED,
+    verified: true,
+    verifiedSource: [SOURCES.amd7700x],
+    verifiedAt: VERIFIED_AT,
+    // AMD's page lists Default TDP 105W and no max power / PPT row.
+    compat: { socket: "AM5", tdpW: 105, maxPowerDrawW: null, integratedGraphics: true },
+  }),
+  part({
+    id: "mb-msi-pro-b760m-a-wifi-ddr4",
+    name: "MSI PRO B760M-A WIFI DDR4",
+    brand: "MSI",
+    category: "motherboard",
+    source: CURATED,
+    verified: true,
+    verifiedSource: [SOURCES.msiB760mA],
+    verifiedAt: VERIFIED_AT,
+    compat: {
+      socket: "LGA1700",
+      chipset: "B760",
+      ramType: "DDR4",
+      ramSlots: 4,
+      maxRamGB: 128,
+      formFactor: "Micro-ATX",
+      biosWarning: null,
+    },
+  }),
+  part({
+    id: "gpu-msi-rtx-4060-ventus-2x-black-8g-oc",
+    name: "MSI GeForce RTX 4060 VENTUS 2X BLACK 8G OC",
+    brand: "MSI",
+    category: "gpu",
+    source: CURATED,
+    verified: true,
+    // MSI lists the 199 mm length; NVIDIA lists 115 W board power.
+    verifiedSource: [SOURCES.msi4060Ventus, SOURCES.nvidia4060],
+    verifiedAt: VERIFIED_AT,
+    compat: { lengthMm: 199, tdpW: null, powerDrawW: 115, powerConnectors: null },
+  }),
+  part({
+    id: "psu-corsair-rm1000e",
+    name: "Corsair RM1000e 1000W ATX Power Supply",
+    brand: "Corsair",
+    category: "psu",
+    source: CURATED,
+    verified: true,
+    verifiedSource: [SOURCES.corsairRm1000],
+    verifiedAt: VERIFIED_AT,
+    compat: {
+      wattageW: 1000,
+      efficiency: null,
+      modular: null,
+      formFactor: "ATX",
+      availableConnectors: null,
+    },
+  }),
+  part({
+    id: "case-fractal-pop-mini-air",
+    name: "Fractal Design Pop Mini Air",
+    brand: "Fractal Design",
+    category: "case",
+    source: CURATED,
+    verified: true,
+    verifiedSource: [SOURCES.fractalPopMini],
+    verifiedAt: VERIFIED_AT,
+    compat: {
+      formFactorSupport: ["Micro-ATX", "Mini-ITX"],
+      maxGpuLengthMm: 365,
+      maxCoolerHeightMm: 170,
+      psuSupport: ["ATX"],
+      radiatorSupportMm: [120, 240],
+    },
+  }),
+  part({
+    id: "case-nzxt-h7-flow",
+    name: "NZXT H7 Flow",
+    brand: "NZXT",
+    category: "case",
+    source: CURATED,
+    verified: true,
+    verifiedSource: [SOURCES.nzxtH7],
+    verifiedAt: VERIFIED_AT,
+    compat: {
+      formFactorSupport: ["ATX", "Micro-ATX", "Mini-ITX"],
+      maxGpuLengthMm: 410,
+      maxCoolerHeightMm: 185,
+      psuSupport: ["ATX"],
+      radiatorSupportMm: [140, 360, 420],
+    },
+  }),
 ];
 
 const unverified = [
@@ -394,6 +495,19 @@ const unverified = [
     // Sockets and height are from the Cooler Master page. It lists no TDP
     // rating, and no AM5 or LGA1700 support, so this part stays unverified.
     compat: { supportedSockets: ["AM4"], heightMm: 158.8, radiatorSizeMm: null, tdpRatingW: null },
+  }),
+  part({
+    id: "cooler-thermalright-peerless-assassin-120-se",
+    name: "Thermalright Peerless Assassin 120 SE",
+    brand: "Thermalright",
+    category: "cooler",
+    source: "manufacturer spec; partial (no TDP rating published)",
+    verified: false,
+    verifiedSource: [SOURCES.thermalrightPa120se],
+    verifiedAt: VERIFIED_AT,
+    // The page lists Intel 115X/1200/1700/1851 and AMD AM4/AM5, 155 mm height,
+    // but no TDP rating, so the part stays unverified.
+    compat: { supportedSockets: ["AM4", "AM5", "LGA1700"], heightMm: 155, radiatorSizeMm: null, tdpRatingW: null },
   }),
 ];
 

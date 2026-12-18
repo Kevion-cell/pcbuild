@@ -50,6 +50,29 @@
     "currency": null,
     "priceUpdatedAt": null,
     "imageUrl": null,
+    "id": "gpu-msi-rtx-4060-ventus-2x-black-8g-oc",
+    "name": "MSI GeForce RTX 4060 VENTUS 2X BLACK 8G OC",
+    "brand": "MSI",
+    "category": "gpu",
+    "source": "hand-curated; manufacturer spec",
+    "verified": true,
+    "verifiedSource": [
+      "https://www.msi.com/Graphics-Card/GeForce-RTX-4060-VENTUS-2X-BLACK-8G-OC/Specification",
+      "https://www.nvidia.com/en-us/geforce/graphics-cards/40-series/rtx-4060-4060ti/"
+    ],
+    "verifiedAt": "2026-12-18",
+    "compat": {
+      "lengthMm": 199,
+      "tdpW": null,
+      "powerDrawW": 115,
+      "powerConnectors": null
+    }
+  },
+  {
+    "price": null,
+    "currency": null,
+    "priceUpdatedAt": null,
+    "imageUrl": null,
     "id": "gpu-msi-rtx-4070-ventus-3x-e-12g-oc",
     "name": "MSI GeForce RTX 4070 VENTUS 3X E 12G OC",
     "brand": "MSI",

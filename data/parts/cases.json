@@ -37,6 +37,37 @@
     "currency": null,
     "priceUpdatedAt": null,
     "imageUrl": null,
+    "id": "case-fractal-pop-mini-air",
+    "name": "Fractal Design Pop Mini Air",
+    "brand": "Fractal Design",
+    "category": "case",
+    "source": "hand-curated; manufacturer spec",
+    "verified": true,
+    "verifiedSource": [
+      "https://www.fractal-design.com/products/cases/pop/pop-mini-air/black-solid/"
+    ],
+    "verifiedAt": "2026-12-18",
+    "compat": {
+      "formFactorSupport": [
+        "Micro-ATX",
+        "Mini-ITX"
+      ],
+      "maxGpuLengthMm": 365,
+      "maxCoolerHeightMm": 170,
+      "psuSupport": [
+        "ATX"
+      ],
+      "radiatorSupportMm": [
+        120,
+        240
+      ]
+    }
+  },
+  {
+    "price": null,
+    "currency": null,
+    "priceUpdatedAt": null,
+    "imageUrl": null,
     "id": "case-nzxt-h5-flow",
     "name": "NZXT H5 Flow",
     "brand": "NZXT",
@@ -62,6 +93,39 @@
         240,
         280,
         360
+      ]
+    }
+  },
+  {
+    "price": null,
+    "currency": null,
+    "priceUpdatedAt": null,
+    "imageUrl": null,
+    "id": "case-nzxt-h7-flow",
+    "name": "NZXT H7 Flow",
+    "brand": "NZXT",
+    "category": "case",
+    "source": "hand-curated; manufacturer spec",
+    "verified": true,
+    "verifiedSource": [
+      "https://nzxt.com/product/h7-flow"
+    ],
+    "verifiedAt": "2026-12-18",
+    "compat": {
+      "formFactorSupport": [
+        "ATX",
+        "Micro-ATX",
+        "Mini-ITX"
+      ],
+      "maxGpuLengthMm": 410,
+      "maxCoolerHeightMm": 185,
+      "psuSupport": [
+        "ATX"
+      ],
+      "radiatorSupportMm": [
+        140,
+        360,
+        420
       ]
     }
   }

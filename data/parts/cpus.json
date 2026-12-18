@@ -48,6 +48,28 @@
     "currency": null,
     "priceUpdatedAt": null,
     "imageUrl": null,
+    "id": "cpu-amd-ryzen-7-7700x",
+    "name": "AMD Ryzen 7 7700X",
+    "brand": "AMD",
+    "category": "cpu",
+    "source": "hand-curated; manufacturer spec",
+    "verified": true,
+    "verifiedSource": [
+      "https://www.amd.com/en/products/processors/desktops/ryzen/7000-series/amd-ryzen-7-7700x.html"
+    ],
+    "verifiedAt": "2026-12-18",
+    "compat": {
+      "socket": "AM5",
+      "tdpW": 105,
+      "maxPowerDrawW": null,
+      "integratedGraphics": true
+    }
+  },
+  {
+    "price": null,
+    "currency": null,
+    "priceUpdatedAt": null,
+    "imageUrl": null,
     "id": "cpu-amd-ryzen-7-7800x3d",
     "name": "AMD Ryzen 7 7800X3D",
     "brand": "AMD",

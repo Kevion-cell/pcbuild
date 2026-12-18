@@ -4,6 +4,29 @@
     "currency": null,
     "priceUpdatedAt": null,
     "imageUrl": null,
+    "id": "psu-corsair-rm1000e",
+    "name": "Corsair RM1000e 1000W ATX Power Supply",
+    "brand": "Corsair",
+    "category": "psu",
+    "source": "hand-curated; manufacturer spec",
+    "verified": true,
+    "verifiedSource": [
+      "https://www.corsair.com/us/en/p/psu/cp-9020264-na/rme-series-rm1000e-fully-modular-low-noise-atx-power-supply-cp-9020264-na"
+    ],
+    "verifiedAt": "2026-12-18",
+    "compat": {
+      "wattageW": 1000,
+      "efficiency": null,
+      "modular": null,
+      "formFactor": "ATX",
+      "availableConnectors": null
+    }
+  },
+  {
+    "price": null,
+    "currency": null,
+    "priceUpdatedAt": null,
+    "imageUrl": null,
     "id": "psu-corsair-rm750e",
     "name": "Corsair RM750e 750W ATX Power Supply",
     "brand": "Corsair",

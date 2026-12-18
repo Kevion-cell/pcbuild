@@ -112,6 +112,19 @@ Deployment notes:
 - Catalog totals: 4 CPUs, 4 motherboards, 5 RAM kits, 3 GPUs, 2 PSUs, 2 cases, 4 coolers (24 parts).
 - 34 tests pass and the production export builds.
 
+### Checkpoint 8: second catalog expansion
+
+- Added six more verified parts from manufacturer pages:
+  - AMD Ryzen 7 7700X: AM5, TDP 105 W, Radeon graphics, no max power / PPT row.
+  - MSI PRO B760M-A WIFI DDR4: LGA1700, B760, DDR4, 4 slots, 128 GB, Micro-ATX.
+  - MSI GeForce RTX 4060 VENTUS 2X BLACK 8G OC: 199 mm, 115 W.
+  - Corsair RM1000e: 1000 W, ATX.
+  - Fractal Design Pop Mini Air: Micro-ATX/Mini-ITX, GPU 365 mm, cooler 170 mm, ATX PSU, radiators 120/240.
+  - NZXT H7 Flow: ATX/Micro-ATX/Mini-ITX, GPU 410 mm, cooler 185 mm, ATX PSU, radiators 140/360/420.
+- Added the Thermalright Peerless Assassin 120 SE as a partially verified cooler: AM4/AM5/LGA1700 and 155 mm height, but no published TDP rating, so it stays `verified: false`.
+- Catalog totals: 5 CPUs, 5 motherboards, 5 RAM kits, 4 GPUs, 3 PSUs, 4 cases, 5 coolers (31 parts).
+- 34 tests pass and the production export builds.
+
 ## Seeded parts
 
 ### Verified demo builds

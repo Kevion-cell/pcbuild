@@ -79,6 +79,31 @@
     "currency": null,
     "priceUpdatedAt": null,
     "imageUrl": null,
+    "id": "mb-msi-pro-b760m-a-wifi-ddr4",
+    "name": "MSI PRO B760M-A WIFI DDR4",
+    "brand": "MSI",
+    "category": "motherboard",
+    "source": "hand-curated; manufacturer spec",
+    "verified": true,
+    "verifiedSource": [
+      "https://www.msi.com/Motherboard/PRO-B760M-A-WIFI-DDR4/Specification"
+    ],
+    "verifiedAt": "2026-12-18",
+    "compat": {
+      "socket": "LGA1700",
+      "chipset": "B760",
+      "ramType": "DDR4",
+      "ramSlots": 4,
+      "maxRamGB": 128,
+      "formFactor": "Micro-ATX",
+      "biosWarning": null
+    }
+  },
+  {
+    "price": null,
+    "currency": null,
+    "priceUpdatedAt": null,
+    "imageUrl": null,
     "id": "mb-msi-pro-b760m-p-ddr4",
     "name": "MSI PRO B760M-P DDR4",
     "brand": "MSI",

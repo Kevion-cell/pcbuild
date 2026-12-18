@@ -88,5 +88,31 @@
       "radiatorSizeMm": null,
       "tdpRatingW": 220
     }
+  },
+  {
+    "price": null,
+    "currency": null,
+    "priceUpdatedAt": null,
+    "imageUrl": null,
+    "id": "cooler-thermalright-peerless-assassin-120-se",
+    "name": "Thermalright Peerless Assassin 120 SE",
+    "brand": "Thermalright",
+    "category": "cooler",
+    "source": "manufacturer spec; partial (no TDP rating published)",
+    "verified": false,
+    "verifiedSource": [
+      "https://www.thermalright.com/product/peerless-assassin-120-se/"
+    ],
+    "verifiedAt": "2026-12-18",
+    "compat": {
+      "supportedSockets": [
+        "AM4",
+        "AM5",
+        "LGA1700"
+      ],
+      "heightMm": 155,
+      "radiatorSizeMm": null,
+      "tdpRatingW": null
+    }
   }
 ]
