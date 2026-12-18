@@ -101,6 +101,17 @@ Deployment notes:
 - Catalog totals: 4 CPUs, 4 motherboards, 2 RAM kits, 2 GPUs, 2 PSUs, 2 cases, 3 coolers (19 parts).
 - 34 tests pass and the production export builds.
 
+### Checkpoint 7: RAM, GPU and cooler expansion
+
+- Added three verified Kingston RAM kits from Kingston's own part pages:
+  - FURY Beast DDR5 16GB (2x8GB) 6000 CL36, KF560C36BBEK2-16
+  - FURY Beast DDR5 16GB (2x8GB) 5600 CL36, KF556C36BBEK2-16
+  - FURY Beast DDR4 32GB (2x16GB) 3200 CL16, KF432C16BB1K2/32
+- Added the MSI GeForce RTX 4070 VENTUS 3X E 12G OC as a verified GPU: 308 mm long, 200 W, per the MSI spec page.
+- Added the Cooler Master Hyper 212 Black Edition as a partially verified cooler: AM4 and 158.8 mm height from the manufacturer page. It publishes no TDP rating and lists no AM5 or LGA1700 support, so it stays `verified: false` with `tdpRatingW: null`.
+- Catalog totals: 4 CPUs, 4 motherboards, 5 RAM kits, 3 GPUs, 2 PSUs, 2 cases, 4 coolers (24 parts).
+- 34 tests pass and the production export builds.
+
 ## Seeded parts
 
 ### Verified demo builds

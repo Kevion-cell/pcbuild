@@ -45,6 +45,11 @@ const SOURCES = {
   msiB650Tomahawk: "https://www.msi.com/Motherboard/MAG-B650-TOMAHAWK-WIFI/Specification",
   corsairRm850: "https://www.corsair.com/us/en/p/psu/cp-9020263-na/rme-series-rm850e-fully-modular-low-noise-atx-power-supply-cp-9020263-na",
   nzxtH5: "https://nzxt.com/product/h5-flow",
+  kingstonDdr5_6000_16: "https://www.kingston.com/en/memory/search?partid=KF560C36BBEK2-16",
+  kingstonDdr5_5600_16: "https://www.kingston.com/en/memory/search?partid=KF556C36BBEK2-16",
+  kingstonDdr4_32: "https://www.kingston.com/en/memory/search?partid=KF432C16BB1K2%2F32",
+  msi4070Ventus: "https://de.msi.com/Graphics-Card/GeForce-RTX-4070-VENTUS-3X-E-12G-OC/Specification",
+  coolermaster212: "https://www.coolermaster.com/en-global/products/hyper-212-black-edition/",
 };
 
 const CURATED = "hand-curated; manufacturer spec";
@@ -317,6 +322,51 @@ const verified = [
       radiatorSupportMm: [240, 280, 360],
     },
   }),
+  part({
+    id: "ram-kingston-fury-beast-ddr5-16gb-kf560c36bbek2-16",
+    name: "Kingston FURY Beast DDR5 16GB (2x8GB) 6000 CL36",
+    brand: "Kingston",
+    category: "ram",
+    source: CURATED,
+    verified: true,
+    verifiedSource: [SOURCES.kingstonDdr5_6000_16],
+    verifiedAt: VERIFIED_AT,
+    compat: { type: "DDR5", speedMt: 6000, modules: 2, capacityPerModuleGB: 8 },
+  }),
+  part({
+    id: "ram-kingston-fury-beast-ddr5-16gb-kf556c36bbek2-16",
+    name: "Kingston FURY Beast DDR5 16GB (2x8GB) 5600 CL36",
+    brand: "Kingston",
+    category: "ram",
+    source: CURATED,
+    verified: true,
+    verifiedSource: [SOURCES.kingstonDdr5_5600_16],
+    verifiedAt: VERIFIED_AT,
+    compat: { type: "DDR5", speedMt: 5600, modules: 2, capacityPerModuleGB: 8 },
+  }),
+  part({
+    id: "ram-kingston-fury-beast-ddr4-32gb-kf432c16bb1k2-32",
+    name: "Kingston FURY Beast DDR4 32GB (2x16GB) 3200 CL16",
+    brand: "Kingston",
+    category: "ram",
+    source: CURATED,
+    verified: true,
+    verifiedSource: [SOURCES.kingstonDdr4_32],
+    verifiedAt: VERIFIED_AT,
+    compat: { type: "DDR4", speedMt: 3200, modules: 2, capacityPerModuleGB: 16 },
+  }),
+  part({
+    id: "gpu-msi-rtx-4070-ventus-3x-e-12g-oc",
+    name: "MSI GeForce RTX 4070 VENTUS 3X E 12G OC",
+    brand: "MSI",
+    category: "gpu",
+    source: CURATED,
+    verified: true,
+    // MSI lists the card length and 200 W consumption; NVIDIA is the chip source.
+    verifiedSource: [SOURCES.msi4070Ventus, SOURCES.nvidia4070],
+    verifiedAt: VERIFIED_AT,
+    compat: { lengthMm: 308, tdpW: null, powerDrawW: 200, powerConnectors: null },
+  }),
 ];
 
 const unverified = [
@@ -331,6 +381,19 @@ const unverified = [
     verifiedAt: null,
     // Not verified against a manufacturer spec page. No field filled from memory.
     compat: { supportedSockets: null, heightMm: null, radiatorSizeMm: null, tdpRatingW: null },
+  }),
+  part({
+    id: "cooler-cooler-master-hyper-212-black-edition",
+    name: "Cooler Master Hyper 212 Black Edition",
+    brand: "Cooler Master",
+    category: "cooler",
+    source: "manufacturer spec; partial (no TDP rating published)",
+    verified: false,
+    verifiedSource: [SOURCES.coolermaster212],
+    verifiedAt: VERIFIED_AT,
+    // Sockets and height are from the Cooler Master page. It lists no TDP
+    // rating, and no AM5 or LGA1700 support, so this part stays unverified.
+    compat: { supportedSockets: ["AM4"], heightMm: 158.8, radiatorSizeMm: null, tdpRatingW: null },
   }),
 ];
 

@@ -44,6 +44,30 @@
     "currency": null,
     "priceUpdatedAt": null,
     "imageUrl": null,
+    "id": "cooler-cooler-master-hyper-212-black-edition",
+    "name": "Cooler Master Hyper 212 Black Edition",
+    "brand": "Cooler Master",
+    "category": "cooler",
+    "source": "manufacturer spec; partial (no TDP rating published)",
+    "verified": false,
+    "verifiedSource": [
+      "https://www.coolermaster.com/en-global/products/hyper-212-black-edition/"
+    ],
+    "verifiedAt": "2026-12-18",
+    "compat": {
+      "supportedSockets": [
+        "AM4"
+      ],
+      "heightMm": 158.8,
+      "radiatorSizeMm": null,
+      "tdpRatingW": null
+    }
+  },
+  {
+    "price": null,
+    "currency": null,
+    "priceUpdatedAt": null,
+    "imageUrl": null,
     "id": "cooler-deepcool-ak400",
     "name": "DeepCool AK400",
     "brand": "DeepCool",
