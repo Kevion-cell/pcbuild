@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 import "./globals.css";
 
@@ -18,16 +18,23 @@ export const metadata: Metadata = {
   description: "Check PC part compatibility with rules-based checks.",
 };
 
+export const viewport: Viewport = {
+  themeColor: "#070305",
+};
+
+const THEME_SCRIPT = `(function(){try{var t=localStorage.getItem("pcbuild-theme");if(t==="sand"||t==="crimson"){document.documentElement.dataset.theme=t}}catch(e){}})();`;
+
 export default function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}
       >
+        <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
         {children}
       </body>
     </html>
