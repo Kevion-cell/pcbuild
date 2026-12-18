@@ -45,6 +45,23 @@ Commit: `5e81e8d checkpoint 2: seed verified parts subset and demo builds`
   - GPU power is validated as `powerDrawW ?? tdpW`; CPU power as `maxPowerDrawW ?? tdpW`.
 - Fixed the JSON import paths in `src/lib/loadParts.ts` that escaped the project root and broke the build.
 
+### Checkpoint 3: rules-based compatibility checker
+
+- Added `src/lib/compat/check.ts`, a pure TypeScript module with 12 rules:
+  - CPU socket versus motherboard socket
+  - RAM type, module slots and total capacity versus motherboard
+  - GPU length versus case clearance
+  - Cooler height versus case clearance
+  - Motherboard form factor versus case support
+  - PSU form factor versus case support
+  - PSU wattage versus the power estimate
+  - CPU power versus cooler rating (warning only, never a hard fail)
+  - Integrated graphics when no GPU is selected
+  - AIO radiator size versus case radiator support
+- Exported `estimatePowerDraw` and `checkBuild`. Unknown values always warn; missing parts skip the rule.
+- Added `tests/compat/check.test.ts` with 26 tests: both demo builds clean, power estimates, mismatches, unknown values, iGPU and radiator cases.
+- Full suite: 34 tests pass. Production static export still builds.
+
 ## Seeded parts
 
 ### Verified demo builds
@@ -101,7 +118,7 @@ These parts have `verified: false` and null compatibility fields. They exist to 
 
 ## Verification status
 
-- `npm run test`: 8 of 8 tests pass.
+- `npm run test`: 34 of 34 tests pass (8 data validation, 26 compatibility rules).
 - `npm run build`: static export succeeds.
 - Exported `out/` served locally under `/pcbuild`: index, JS and CSS all return HTTP 200.
 - Platform enums limited to AM4, AM5 and LGA1700.
@@ -109,13 +126,11 @@ These parts have `verified: false` and null compatibility fields. They exist to 
 ## Known limitations and next steps
 
 - The UI is still the Next.js starter page. The minimal picker UI is not built yet.
-- The rules-based checker (`src/lib/compat/check.ts` and rules) is not implemented yet.
 - No prices are shown. All price fields are null.
 - Unverified parts have no compatibility data by design.
 - Deployment to GitHub Pages (D1) is not done yet. The static export has been tested locally only.
 
 Planned next checkpoints:
 
-1. Rules-based compatibility checker with unit tests, including PSU estimate, socket, RAM type, GPU length, cooler height, form factor, cooler rating, iGPU and radiator rules.
-2. Minimal UI with part selectors, a results list and a two demo build presets.
-3. Deployment to GitHub Pages.
+1. Minimal UI with part selectors, a results list and two demo build presets.
+2. Deployment to GitHub Pages.
