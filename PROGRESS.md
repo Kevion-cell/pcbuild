@@ -87,6 +87,20 @@ Deployment notes:
 - Every push to `master` runs the workflow and redeploys the site.
 - Local preview: `cmd /c "npm run dev"` in `C:\OpenCode\pcbuild`, then http://localhost:3000.
 
+### Checkpoint 6: catalog expansion
+
+- Added six more verified parts, each checked against a manufacturer page:
+  - AMD Ryzen 7 7800X3D: AM5, TDP 120 W, Radeon graphics, no max power / PPT row.
+  - AMD Ryzen 5 5600X: AM4, TDP 65 W, no integrated graphics ("Discrete Graphics Card Required").
+  - MSI MAG B650 TOMAHAWK WIFI: AM5, B650, DDR5, 4 slots, 256 GB, ATX.
+  - ASUS PRIME B550M-A: AM4, B550, DDR4, 4 slots, 128 GB, Micro-ATX.
+  - Corsair RM850e: 850 W, ATX.
+  - NZXT H5 Flow: ATX/Micro-ATX/Mini-ITX, GPU 410 mm, cooler 170 mm, ATX PSU, radiators 240/280/360.
+- AM4 is now represented in the catalog.
+- Skipped the Gigabyte RTX 4060 Ti: NVIDIA lists "165 or 160" W TGP without an unambiguous value for this card, so no power number was recorded.
+- Catalog totals: 4 CPUs, 4 motherboards, 2 RAM kits, 2 GPUs, 2 PSUs, 2 cases, 3 coolers (19 parts).
+- 34 tests pass and the production export builds.
+
 ## Seeded parts
 
 ### Verified demo builds

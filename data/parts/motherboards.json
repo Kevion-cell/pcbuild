@@ -4,6 +4,56 @@
     "currency": null,
     "priceUpdatedAt": null,
     "imageUrl": null,
+    "id": "mb-asus-prime-b550m-a",
+    "name": "ASUS PRIME B550M-A",
+    "brand": "ASUS",
+    "category": "motherboard",
+    "source": "hand-curated; manufacturer spec",
+    "verified": true,
+    "verifiedSource": [
+      "https://www.asus.com/motherboards-components/motherboards/prime/prime-b550m-a/techspec/"
+    ],
+    "verifiedAt": "2026-12-18",
+    "compat": {
+      "socket": "AM4",
+      "chipset": "B550",
+      "ramType": "DDR4",
+      "ramSlots": 4,
+      "maxRamGB": 128,
+      "formFactor": "Micro-ATX",
+      "biosWarning": null
+    }
+  },
+  {
+    "price": null,
+    "currency": null,
+    "priceUpdatedAt": null,
+    "imageUrl": null,
+    "id": "mb-msi-mag-b650-tomahawk-wifi",
+    "name": "MSI MAG B650 TOMAHAWK WIFI",
+    "brand": "MSI",
+    "category": "motherboard",
+    "source": "hand-curated; manufacturer spec",
+    "verified": true,
+    "verifiedSource": [
+      "https://www.msi.com/Motherboard/MAG-B650-TOMAHAWK-WIFI/Specification"
+    ],
+    "verifiedAt": "2026-12-18",
+    "compat": {
+      "socket": "AM5",
+      "chipset": "B650",
+      "ramType": "DDR5",
+      "ramSlots": 4,
+      "maxRamGB": 256,
+      "formFactor": "ATX",
+      "biosWarning": null
+    }
+  },
+  {
+    "price": null,
+    "currency": null,
+    "priceUpdatedAt": null,
+    "imageUrl": null,
     "id": "mb-msi-pro-b650m-a-wifi",
     "name": "MSI PRO B650M-A WIFI",
     "brand": "MSI",

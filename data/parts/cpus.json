@@ -4,6 +4,28 @@
     "currency": null,
     "priceUpdatedAt": null,
     "imageUrl": null,
+    "id": "cpu-amd-ryzen-5-5600x",
+    "name": "AMD Ryzen 5 5600X",
+    "brand": "AMD",
+    "category": "cpu",
+    "source": "hand-curated; manufacturer spec",
+    "verified": true,
+    "verifiedSource": [
+      "https://www.amd.com/en/products/processors/desktops/ryzen/5000-series/amd-ryzen-5-5600x.html"
+    ],
+    "verifiedAt": "2026-12-18",
+    "compat": {
+      "socket": "AM4",
+      "tdpW": 65,
+      "maxPowerDrawW": null,
+      "integratedGraphics": false
+    }
+  },
+  {
+    "price": null,
+    "currency": null,
+    "priceUpdatedAt": null,
+    "imageUrl": null,
     "id": "cpu-amd-ryzen-5-7600",
     "name": "AMD Ryzen 5 7600",
     "brand": "AMD",
@@ -17,6 +39,28 @@
     "compat": {
       "socket": "AM5",
       "tdpW": 65,
+      "maxPowerDrawW": null,
+      "integratedGraphics": true
+    }
+  },
+  {
+    "price": null,
+    "currency": null,
+    "priceUpdatedAt": null,
+    "imageUrl": null,
+    "id": "cpu-amd-ryzen-7-7800x3d",
+    "name": "AMD Ryzen 7 7800X3D",
+    "brand": "AMD",
+    "category": "cpu",
+    "source": "hand-curated; manufacturer spec",
+    "verified": true,
+    "verifiedSource": [
+      "https://www.amd.com/en/products/processors/desktops/ryzen/7000-series/amd-ryzen-7-7800x3d.html"
+    ],
+    "verifiedAt": "2026-12-18",
+    "compat": {
+      "socket": "AM5",
+      "tdpW": 120,
       "maxPowerDrawW": null,
       "integratedGraphics": true
     }

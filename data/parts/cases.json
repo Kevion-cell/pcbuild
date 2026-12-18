@@ -31,5 +31,38 @@
         280
       ]
     }
+  },
+  {
+    "price": null,
+    "currency": null,
+    "priceUpdatedAt": null,
+    "imageUrl": null,
+    "id": "case-nzxt-h5-flow",
+    "name": "NZXT H5 Flow",
+    "brand": "NZXT",
+    "category": "case",
+    "source": "hand-curated; manufacturer spec",
+    "verified": true,
+    "verifiedSource": [
+      "https://nzxt.com/product/h5-flow"
+    ],
+    "verifiedAt": "2026-12-18",
+    "compat": {
+      "formFactorSupport": [
+        "ATX",
+        "Micro-ATX",
+        "Mini-ITX"
+      ],
+      "maxGpuLengthMm": 410,
+      "maxCoolerHeightMm": 170,
+      "psuSupport": [
+        "ATX"
+      ],
+      "radiatorSupportMm": [
+        240,
+        280,
+        360
+      ]
+    }
   }
 ]
