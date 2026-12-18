@@ -1,0 +1,121 @@
+# AI PC Builder and Compatibility Checker: Progress Log
+
+Milestone 1 progress. Last updated: 2026-12-18.
+
+## Project
+
+- Location: `C:\OpenCode\pcbuild\`
+- Stack: Next.js 14 App Router, TypeScript, Tailwind CSS, Vitest
+- Deploy target: GitHub Pages static export (`output: "export"`, `basePath: "/pcbuild"` in production only, unoptimized images)
+- Goal for Milestone 1: a seeded parts database, a pure TypeScript rules-based compatibility checker, and a minimal UI. No AI recommender yet.
+
+## Architecture rules
+
+- Compatibility logic lives in `src/lib/compat/` as pure client-side TypeScript.
+- Parts data lives in `data/parts/*.json` and is loaded through `src/lib/loadParts.ts`.
+- Hand-curated JSON is the source of truth for compatibility fields. The raw dataset is only a seed for non-compatibility metadata (names, and later price/image if used). It must never override compatibility fields.
+- `null` means unknown. Rules must warn on unknown values instead of guessing.
+- API routes or server actions are required for anything involving AI keys, scraping, or external APIs. Keys are never exposed to the client.
+- Prices, currency and `priceUpdatedAt` are nullable. Prices are skipped in Milestone 1 and no USD value is shown as PHP.
+
+## Completed checkpoints
+
+### Checkpoint 1: scaffold and schema
+
+Commit: `1669265 checkpoint 1: scaffold pcbuild with types and validation tests`
+
+- Created the Next.js 14.2.35 App Router project with TypeScript, Tailwind, ESLint and Vitest.
+- Added `src/types/parts.ts`: the full part schema for CPU, motherboard, RAM, GPU, PSU, case and cooler.
+- Added `src/lib/compat/types.ts`, `constants.ts` and `util.ts`:
+  - `PSU_HEADROOM_MULTIPLIER = 1.3`
+  - `PSU_BASE_WATTAGE_W = 75`
+  - Statuses: `pass`, `warning`, `fail`, `skipped`; confidence: `verified`, `unverified`, `n/a`.
+- Added `src/lib/loadParts.ts` and placeholder JSON files for all seven categories.
+- Added `tests/data/validation.test.ts` covering schema, enums, unique IDs and the verified-part definition.
+- Configured `next.config.mjs` for static export.
+
+### Checkpoint 2: real seed data and demo builds
+
+Commit: `5e81e8d checkpoint 2: seed verified parts subset and demo builds`
+
+- Added `scripts/seed-subset.mjs`, a local manual seeder. It reads `data/raw/` (gitignored) only for names, and compatibility fields are hand-curated in the script.
+- Replaced all placeholder data with 13 real parts in `data/parts/*.json`, and updated `data/meta.json`.
+- Fixed two validation gaps:
+  - Air coolers may have `radiatorSizeMm: null`; only AIO coolers need it.
+  - GPU power is validated as `powerDrawW ?? tdpW`; CPU power as `maxPowerDrawW ?? tdpW`.
+- Fixed the JSON import paths in `src/lib/loadParts.ts` that escaped the project root and broke the build.
+
+## Seeded parts
+
+### Verified demo builds
+
+Verified means every compatibility field read by a Milestone 1 rule was checked against a manufacturer spec page opened or pasted during the session. Each verified part has a non-empty `verifiedSource` array and `verifiedAt`.
+
+Build A (Intel/platform DDR4):
+
+| Category | Part |
+| --- | --- |
+| CPU | Intel Core i5-12400 (`LGA1700`, TDP 65 W, max turbo power 117 W, iGPU) |
+| Motherboard | MSI PRO B760M-P DDR4 (`LGA1700`, DDR4, 4 slots, 128 GB max, Micro-ATX) |
+| RAM | Kingston FURY Beast DDR4 16GB (2x8GB) 3200, KF432C16BBK2/16 |
+| GPU | Gigabyte GeForce RTX 4070 WINDFORCE OC 12G, 261 mm, 200 W |
+| PSU | Corsair RM750e 750 W ATX |
+| Case | Fractal Design Pop Air Black Solid |
+| Cooler | DeepCool AK400 |
+
+Build B (AMD/platform DDR5):
+
+| Category | Part |
+| --- | --- |
+| CPU | AMD Ryzen 5 7600 (`AM5`, TDP 65 W, no published max power or PPT row, iGPU) |
+| Motherboard | MSI PRO B650M-A WIFI (`AM5`, DDR5, 4 slots, 256 GB max, Micro-ATX) |
+| RAM | Kingston FURY Beast DDR5 32GB (2x16GB) 6000 CL36, KF560C36BBE2K2-32 |
+| GPU | Gigabyte GeForce RTX 4060 WINDFORCE OC 8G, 192 mm, 115 W |
+| PSU | Corsair RM750e 750 W ATX (shared) |
+| Case | Fractal Design Pop Air Black Solid (shared) |
+| Cooler | DeepCool AK400 (shared) |
+
+Key verified values:
+
+- Fractal Pop Air: supports ATX, Micro-ATX and Mini-ITX; max GPU length 405 mm with front fan mounted; max cooler height 170 mm; ATX PSU; radiator support 120/240/280.
+- DeepCool AK400: supports LGA1700, AM5 and AM4; 155 mm tall; rated up to 220 W; air cooler, no radiator.
+- Corsair RM750e: 750 W, ATX.
+
+### Unverified remainder
+
+These parts have `verified: false` and null compatibility fields. They exist to exercise the unknown-value warning path.
+
+- be quiet! Pure Rock 2 Black: manufacturer page redirected to a Downloads page on both attempts, so no specs were obtained.
+- ARCTIC Liquid Freezer III 360: name only, from the raw dataset. All compatibility fields are unknown.
+
+## Ruled decisions
+
+- Demo builds use only the parts above. Shared parts (PSU, case, cooler) count once.
+- BIOS compatibility is display-only (`biosWarning`). No Milestone 1 rule reads it.
+- Unverified parts produce `fail` with `confidence: "unverified"` and the UI label "Likely incompatible (data not hand-checked)".
+- PSU estimate: `CPU(maxPowerDrawW ?? tdpW) + GPU(powerDrawW ?? tdpW or 0) + 75 W`. Below `estimate * 1.3` but at or above `estimate` is a warning; below `estimate` is a fail. A TDP fallback must say "based on TDP, actual draw may be higher".
+- CPU power versus cooler rating: above the cooler rating is a warning, never a hard fail; unknown is a warning.
+- GPU/iGPU viability: no GPU and iGPU true is a pass; false or unknown is a warning; GPU selected is skipped.
+- Not checked in Milestone 1: RAM speed, GPU power connectors, PSU efficiency or connectors, RAM height versus air cooler clearance. The radiator rule applies to AIO coolers only.
+- No `npm audit fix`.
+
+## Verification status
+
+- `npm run test`: 8 of 8 tests pass.
+- `npm run build`: static export succeeds.
+- Exported `out/` served locally under `/pcbuild`: index, JS and CSS all return HTTP 200.
+- Platform enums limited to AM4, AM5 and LGA1700.
+
+## Known limitations and next steps
+
+- The UI is still the Next.js starter page. The minimal picker UI is not built yet.
+- The rules-based checker (`src/lib/compat/check.ts` and rules) is not implemented yet.
+- No prices are shown. All price fields are null.
+- Unverified parts have no compatibility data by design.
+- Deployment to GitHub Pages (D1) is not done yet. The static export has been tested locally only.
+
+Planned next checkpoints:
+
+1. Rules-based compatibility checker with unit tests, including PSU estimate, socket, RAM type, GPU length, cooler height, form factor, cooler rating, iGPU and radiator rules.
+2. Minimal UI with part selectors, a results list and a two demo build presets.
+3. Deployment to GitHub Pages.
