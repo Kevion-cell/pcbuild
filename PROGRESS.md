@@ -72,6 +72,21 @@ Commit: `5e81e8d checkpoint 2: seed verified parts subset and demo builds`
 - Unverified failures show "Likely incompatible (data not hand-checked)".
 - Browser-verified against the static export: Build A shows 392 W and 10 pass / 0 warning / 0 fail / 2 skipped; Build B shows 255 W with the TDP note; a forced LGA1700 CPU on an AM5 board shows 1 fail with the socket reason. No console errors.
 
+### Checkpoint 5: GitHub Pages deployment pipeline
+
+- Added `.github/workflows/deploy.yml`. On a push to `master` (or manual dispatch) it installs dependencies, runs the tests, builds the static export, uploads the `out/` artifact and deploys it with the official GitHub Pages actions.
+- Added `public/.nojekyll` (exported to `out/.nojekyll`) so GitHub Pages serves the `_next` directory.
+- Production build verified again: static export succeeds and `.nojekyll` is present in `out/`.
+- Not yet published: this machine has no GitHub remote for the repo and no `gh` CLI. The first push and the Pages settings have to be done by the user.
+
+Publishing steps:
+
+1. Create a public GitHub repository named `pcbuild`.
+2. `git remote add origin https://github.com/<user>/pcbuild.git`
+3. `git push -u origin master`
+4. In the repository: Settings > Pages > Build and deployment > Source: GitHub Actions.
+5. The site appears at `https://<user>.github.io/pcbuild/`.
+
 ## Seeded parts
 
 ### Verified demo builds
@@ -138,8 +153,10 @@ These parts have `verified: false` and null compatibility fields. They exist to 
 - The UI is minimal by design. No visual polish yet.
 - No prices are shown. All price fields are null.
 - Unverified parts have no compatibility data by design.
-- Deployment to GitHub Pages (D1) is not done yet. The static export has been tested locally only.
+- The Pages pipeline is ready, but the site is not published yet: there is no GitHub remote on this machine and no `gh` CLI. See the publishing steps above.
+- Static export has been tested locally under `/pcbuild`; production hosting is pending.
 
 Planned next checkpoints:
 
-1. Deployment to GitHub Pages.
+1. Publish to GitHub Pages with the steps above.
+2. Milestone 2: AI recommender, only when requested.
