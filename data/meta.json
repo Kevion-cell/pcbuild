@@ -1,0 +1,11 @@
+{
+  "lastUpdated": "2026-05-08",
+  "sources": [
+    {
+      "name": "pc-part-dataset (docyx, MIT)",
+      "url": "https://github.com/docyx/pc-part-dataset",
+      "note": "Seed source only; compatibility fields are hand-curated/verified per part."
+    }
+  ],
+  "notes": "Milestone 1 placeholder data. Prices are not shown. Unknown specs produce warnings. Unverified parts are not hand-checked against manufacturer specs."
+}

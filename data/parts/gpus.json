@@ -1,0 +1,22 @@
+﻿[
+  {
+    "id": "gpu-placeholder",
+    "name": "Placeholder GPU",
+    "brand": "Generic",
+    "category": "gpu",
+    "price": null,
+    "currency": null,
+    "priceUpdatedAt": null,
+    "imageUrl": null,
+    "source": "placeholder",
+    "verified": false,
+    "verifiedSource": null,
+    "verifiedAt": null,
+    "compat": {
+      "lengthMm": 250,
+      "tdpW": 160,
+      "powerDrawW": null,
+      "powerConnectors": null
+    }
+  }
+]

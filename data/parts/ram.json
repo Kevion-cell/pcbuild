@@ -1,0 +1,22 @@
+﻿[
+  {
+    "id": "ram-placeholder-ddr4",
+    "name": "Placeholder RAM DDR4",
+    "brand": "Generic",
+    "category": "ram",
+    "price": null,
+    "currency": null,
+    "priceUpdatedAt": null,
+    "imageUrl": null,
+    "source": "placeholder",
+    "verified": false,
+    "verifiedSource": null,
+    "verifiedAt": null,
+    "compat": {
+      "type": "DDR4",
+      "speedMt": 3200,
+      "modules": 2,
+      "capacityPerModuleGB": 8
+    }
+  }
+]

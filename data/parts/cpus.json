@@ -1,0 +1,22 @@
+﻿[
+  {
+    "id": "cpu-placeholder-am4",
+    "name": "Placeholder CPU AM4",
+    "brand": "AMD",
+    "category": "cpu",
+    "price": null,
+    "currency": null,
+    "priceUpdatedAt": null,
+    "imageUrl": null,
+    "source": "placeholder",
+    "verified": false,
+    "verifiedSource": null,
+    "verifiedAt": null,
+    "compat": {
+      "socket": "AM4",
+      "tdpW": 65,
+      "maxPowerDrawW": null,
+      "integratedGraphics": null
+    }
+  }
+]

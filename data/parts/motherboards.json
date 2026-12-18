@@ -1,0 +1,25 @@
+﻿[
+  {
+    "id": "mb-placeholder-am4",
+    "name": "Placeholder Motherboard AM4",
+    "brand": "Generic",
+    "category": "motherboard",
+    "price": null,
+    "currency": null,
+    "priceUpdatedAt": null,
+    "imageUrl": null,
+    "source": "placeholder",
+    "verified": false,
+    "verifiedSource": null,
+    "verifiedAt": null,
+    "compat": {
+      "socket": "AM4",
+      "chipset": "B550",
+      "ramType": "DDR4",
+      "ramSlots": 4,
+      "maxRamGB": 128,
+      "formFactor": "ATX",
+      "biosWarning": null
+    }
+  }
+]

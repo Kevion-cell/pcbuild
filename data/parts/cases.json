@@ -1,0 +1,23 @@
+﻿[
+  {
+    "id": "case-placeholder",
+    "name": "Placeholder Case",
+    "brand": "Generic",
+    "category": "case",
+    "price": null,
+    "currency": null,
+    "priceUpdatedAt": null,
+    "imageUrl": null,
+    "source": "placeholder",
+    "verified": false,
+    "verifiedSource": null,
+    "verifiedAt": null,
+    "compat": {
+      "formFactorSupport": ["ATX", "Micro-ATX", "Mini-ITX"],
+      "maxGpuLengthMm": 330,
+      "maxCoolerHeightMm": 160,
+      "psuSupport": ["ATX"],
+      "radiatorSupportMm": [120, 240]
+    }
+  }
+]

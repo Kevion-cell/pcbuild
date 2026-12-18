@@ -1,0 +1,23 @@
+﻿[
+  {
+    "id": "psu-placeholder",
+    "name": "Placeholder PSU",
+    "brand": "Generic",
+    "category": "psu",
+    "price": null,
+    "currency": null,
+    "priceUpdatedAt": null,
+    "imageUrl": null,
+    "source": "placeholder",
+    "verified": false,
+    "verifiedSource": null,
+    "verifiedAt": null,
+    "compat": {
+      "wattageW": 650,
+      "efficiency": "80+ Bronze",
+      "modular": "no",
+      "formFactor": "ATX",
+      "availableConnectors": { "pcie8pin": 2, "cpu8pin": 1 }
+    }
+  }
+]
